@@ -1,0 +1,4495 @@
+	public virtual void Register(CustomLightProbesGroup lightProbesGroup) { }
+
+	// RVA: 0x38923D0 Offset: 0x38909D0 VA: 0x1838923D0 Slot: 11
+	public virtual void Unregister(CustomLightProbesGroup lightProbesGroup) { }
+
+	// RVA: 0x3890EC0 Offset: 0x388F4C0 VA: 0x183890EC0 Slot: 12
+	protected virtual void Initialize() { }
+
+	// RVA: 0x3890D30 Offset: 0x388F330 VA: 0x183890D30 Slot: 13
+	protected virtual void Awake() { }
+
+	// RVA: 0x3892480 Offset: 0x3890A80 VA: 0x183892480 Slot: 14
+	protected virtual void Update() { }
+
+	// RVA: 0x3891160 Offset: 0x388F760 VA: 0x183891160 Slot: 15
+	protected virtual void LateUpdate() { }
+
+	// RVA: 0x38915E0 Offset: 0x388FBE0 VA: 0x1838915E0 Slot: 16
+	protected virtual void OnDrawGizmos() { }
+
+	// RVA: 0x38920D0 Offset: 0x38906D0 VA: 0x1838920D0
+	private bool TryGetAmbientProbe(out LightProbeData lightProbeData) { }
+
+	// RVA: 0x3892020 Offset: 0x3890620 VA: 0x183892020
+	private void SynchronizeLightProbeChanges() { }
+
+	// RVA: 0x3890330 Offset: 0x388E930 VA: 0x183890330
+	private void ApplyLightProbeChanges() { }
+
+	// RVA: 0x38900F0 Offset: 0x388E6F0 VA: 0x1838900F0
+	private void ApplyLightProbeChange(LightProbeReceiver lightProbeReceiver, int arrayId, LightProbeChange lightProbeChange) { }
+
+	// RVA: 0x7B3360 Offset: 0x7B1960 VA: 0x1807B3360
+	private void ActualizeAnchorPositionLocals() { }
+
+	// RVA: 0x38914A0 Offset: 0x388FAA0 VA: 0x1838914A0
+	private void OnDestroy() { }
+
+	// RVA: 0x7B78C0 Offset: 0x7B5EC0 VA: 0x1807B78C0
+	protected void .ctor() { }
+}
+
+private sealed class LightProbesManagerData.<>c__DisplayClass17_0 // TypeDefIndex: 35889
+{
+	// Fields
+	public LightProbesManagerData <>4__this; // 0x10
+	public LightProbeReceiver lightProbeReceiver; // 0x18
+
+	// Methods
+
+	// RVA: 0x7AA710 Offset: 0x7A8D10 VA: 0x1807AA710
+	public void .ctor() { }
+
+	// RVA: 0x3898530 Offset: 0x3896B30 VA: 0x183898530
+	internal void <Register>b__0() { }
+}
+
+public class LightProbesManagerData // TypeDefIndex: 35890
+{
+	// Fields
+	private readonly Action<LightProbeReceiver> _registerLightProbeReceiver; // 0x10
+	public readonly Dictionary<LightProbeReceiver, int> LightProbeReceiverToArrayId; // 0x18
+	public readonly Dictionary<int, LightProbeReceiver> ArrayIdToLightProbeReceiver; // 0x20
+	public NativeArray<OrientedBoundingBox> Rooms; // 0x28
+	public TransformAccessArray LightProbeReceiversTransforms; // 0x38
+	public NativeList<LightProbeReceiverData> LightProbeReceiverDatas; // 0x40
+	public NativeList<LightProbeChange> LightProbeChanges; // 0x48
+	public NativeArray<LightAndOcclusionProbeData> LightAndOcclusionProbesDatas; // 0x50
+	[CompilerGenerated]
+	private GraphicsBuffer <LightAndOcclusionProbesDataGraphicsBuffer>k__BackingField; // 0x60
+	public bool NeedToUpdateGraphicsBuffer; // 0x68
+	private GraphicsBuffer _oldBoundLightAndOcclusionProbesDataGraphicsBuffer; // 0x70
+	private readonly Dictionary<LightProbeReceiver, Action> _lightProbeReceiverToOnMaterialsUpdated; // 0x78
+	private readonly HashSet<LightProbeReceiver> _lightProbeReceiversWaitingForData; // 0x80
+
+	// Properties
+	public GraphicsBuffer LightAndOcclusionProbesDataGraphicsBuffer { get; set; }
+
+	// Methods
+
+	[CompilerGenerated]
+	// RVA: 0x8E1B30 Offset: 0x8E0130 VA: 0x1808E1B30
+	public GraphicsBuffer get_LightAndOcclusionProbesDataGraphicsBuffer() { }
+
+	[CompilerGenerated]
+	// RVA: 0x8E1140 Offset: 0x8DF740 VA: 0x1808E1140
+	private void set_LightAndOcclusionProbesDataGraphicsBuffer(GraphicsBuffer value) { }
+
+	// RVA: 0x38945A0 Offset: 0x3892BA0 VA: 0x1838945A0
+	public void .ctor(int initialLightProbesReceiversCapacity, OrientedBoundingBoxData[] roomsObBsDatas, Action<LightProbeReceiver> registerLightProbeReceiver) { }
+
+	// RVA: 0x3893CD0 Offset: 0x38922D0 VA: 0x183893CD0
+	public void Register(LightProbeReceiver lightProbeReceiver) { }
+
+	// RVA: 0x3893B30 Offset: 0x3892130 VA: 0x183893B30
+	private void EnsureLightProbesReceiversCapacity(int requiredCapacity) { }
+
+	// RVA: 0x38939D0 Offset: 0x3891FD0 VA: 0x1838939D0
+	private static GraphicsBuffer CreateLightAndOcclusionProbesDataGraphicsBuffer(int capacity) { }
+
+	// RVA: 0x38941C0 Offset: 0x38927C0 VA: 0x1838941C0
+	public void Unregister(LightProbeReceiver lightProbeReceiver) { }
+
+	// RVA: 0x3893C60 Offset: 0x3892260 VA: 0x183893C60
+	public void MarkLightProbeReceiverDataReady(LightProbeReceiver lightProbeReceiver) { }
+
+	// RVA: 0x3894180 Offset: 0x3892780 VA: 0x183894180
+	public void ReleaseOldBufferIfNeeded() { }
+
+	// RVA: 0x3893A40 Offset: 0x3892040 VA: 0x183893A40
+	public void Dispose(JobHandle jobHandle) { }
+}
+
+public class LightProbesManagerDataCustomLightProbes // TypeDefIndex: 35891
+{
+	// Fields
+	private readonly Dictionary<CustomLightProbesGroup, int> _customLightProbesGroupToArrayId; // 0x10
+	private readonly Dictionary<int, CustomLightProbesGroup> _arrayIdToCustomLightProbesGroup; // 0x18
+	public UnsafeList<CustomLightProbesDataRuntime> CustomLightProbesDataRuntimes; // 0x20
+	public NativeParallelHashMap<int, LightProbeChange> LightProbeReceiverArrayIdToLightProbeChange; // 0x38
+
+	// Properties
+	public bool CustomLightProbeGroupsExistOnScene { get; }
+
+	// Methods
+
+	// RVA: 0x3893980 Offset: 0x3891F80 VA: 0x183893980
+	public bool get_CustomLightProbeGroupsExistOnScene() { }
+
+	// RVA: 0x3893810 Offset: 0x3891E10 VA: 0x183893810
+	public void .ctor(int initialLightProbesReceiversCapacity) { }
+
+	// RVA: 0x3893220 Offset: 0x3891820 VA: 0x183893220
+	public void EnsureLightProbesReceiversCapacity(int requiredCapacity) { }
+
+	// RVA: 0x38932B0 Offset: 0x38918B0 VA: 0x1838932B0
+	public void Register(CustomLightProbesGroup lightProbesGroup, JobHandle jobHandle) { }
+
+	// RVA: 0x3893530 Offset: 0x3891B30 VA: 0x183893530
+	public void Unregister(CustomLightProbesGroup lightProbesGroup, JobHandle jobHandle) { }
+
+	// RVA: 0x3892F40 Offset: 0x3891540 VA: 0x183892F40
+	public void Dispose(JobHandle jobHandle) { }
+}
+
+public class LightProbesManagerRenderFeature : ScriptableRendererFeature // TypeDefIndex: 35892
+{
+	// Fields
+	private LightProbesManagerRenderPass _pass; // 0x20
+	private static int _actualBufferWasSetForFrame; // 0x0
+
+	// Methods
+
+	// RVA: 0x7B3360 Offset: 0x7B1960 VA: 0x1807B3360 Slot: 7
+	public override void Create() { }
+
+	// RVA: 0x3894C20 Offset: 0x3893220 VA: 0x183894C20
+	public static void SetActualBufferForCurrentFrame() { }
+
+	// RVA: 0x3894990 Offset: 0x3892F90 VA: 0x183894990 Slot: 9
+	public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData) { }
+
+	// RVA: 0x3894BA0 Offset: 0x38931A0 VA: 0x183894BA0 Slot: 11
+	protected override void Dispose(bool disposing) { }
+
+	[RuntimeInitializeOnLoadMethod(4)]
+	// RVA: 0x3894BE0 Offset: 0x38931E0 VA: 0x183894BE0
+	private static void ResetBufferSet() { }
+
+	// RVA: 0x37CA6E0 Offset: 0x37C8CE0 VA: 0x1837CA6E0
+	public void .ctor() { }
+}
+
+private class LightProbesManagerRenderPass.PassData // TypeDefIndex: 35893
+{
+	// Fields
+	public BufferHandle Buffer; // 0x10
+
+	// Methods
+
+	// RVA: 0x7AA710 Offset: 0x7A8D10 VA: 0x1807AA710
+	public void .ctor() { }
+}
+
+public class LightProbesManagerRenderPass : ScriptableRenderPass, IDisposable // TypeDefIndex: 35894
+{
+	// Fields
+	private readonly GraphicsBuffer _dummyLightAndOcclusionProbesDataGraphicsBuffer; // 0x60
+
+	// Methods
+
+	// RVA: 0x3895120 Offset: 0x3893720 VA: 0x183895120
+	public void .ctor() { }
+
+	// RVA: 0x3894D90 Offset: 0x3893390 VA: 0x183894D90 Slot: 11
+	public override void RecordRenderGraph(RenderGraph renderGraph, ContextContainer frameData) { }
+
+	// RVA: 0x3894C80 Offset: 0x3893280 VA: 0x183894C80
+	private static void ExecutePass(LightProbesManagerRenderPass.PassData data, UnsafeGraphContext context) { }
+
+	// RVA: 0x3894C60 Offset: 0x3893260 VA: 0x183894C60 Slot: 12
+	public void Dispose() { }
+}
+
+internal struct IMECompositionEvent : IEventProperties // TypeDefIndex: 35956
+{
+	// Fields
+	public string compositionString; // 0x0
+	[DebuggerBrowsable(0)]
+	[CompilerGenerated]
+	private DiscreteTime <timestamp>k__BackingField; // 0x8
+	[DebuggerBrowsable(0)]
+	[CompilerGenerated]
+	private EventSource <eventSource>k__BackingField; // 0x10
+	[DebuggerBrowsable(0)]
+	[CompilerGenerated]
+	private uint <playerId>k__BackingField; // 0x14
+	[CompilerGenerated]
+	[DebuggerBrowsable(0)]
+	private EventModifiers <eventModifiers>k__BackingField; // 0x18
+
+	// Properties
+	public DiscreteTime timestamp { set; }
+	public EventSource eventSource { get; set; }
+	public uint playerId { set; }
+	public EventModifiers eventModifiers { get; set; }
+
+	// Methods
+
+	[CompilerGenerated]
+	// RVA: 0x10077E0 Offset: 0x1005DE0 VA: 0x1810077E0
+	public void set_timestamp(DiscreteTime value) { }
+
+	[CompilerGenerated]
+	[IsReadOnly]
+	// RVA: 0x7AA080 Offset: 0x7A8680 VA: 0x1807AA080 Slot: 4
+	public EventSource get_eventSource() { }
+
+	[CompilerGenerated]
+	// RVA: 0x7AB1A0 Offset: 0x7A97A0 VA: 0x1807AB1A0
+	public void set_eventSource(EventSource value) { }
+
+	[CompilerGenerated]
+	// RVA: 0x7AB1B0 Offset: 0x7A97B0 VA: 0x1807AB1B0
+	public void set_playerId(uint value) { }
+
+	[CompilerGenerated]
+	[IsReadOnly]
+	// RVA: 0x7AB140 Offset: 0x7A9740 VA: 0x1807AB140 Slot: 5
+	public EventModifiers get_eventModifiers() { }
+
+	[CompilerGenerated]
+	// RVA: 0x7AB180 Offset: 0x7A9780 VA: 0x1807AB180
+	public void set_eventModifiers(EventModifiers value) { }
+
+	// RVA: 0x6380EB0 Offset: 0x637F4B0 VA: 0x186380EB0 Slot: 3
+	public override string ToString() { }
+}
+
+private struct InputManagerProvider.ButtonEventsIterator : IEnumerator // TypeDefIndex: 35977
+{
+	// Fields
+	private uint _mask; // 0x0
+	private int _bit; // 0x4
+
+	// Properties
+	public bool Current { get; }
+	private object System.Collections.IEnumerator.Current { get; }
+
+	// Methods
+
+	// RVA: 0x637E250 Offset: 0x637C850 VA: 0x18637E250
+	public bool get_Current() { }
+
+	// RVA: 0x637E1D0 Offset: 0x637C7D0 VA: 0x18637E1D0 Slot: 4
+	public bool MoveNext() { }
+
+	// RVA: 0x637E210 Offset: 0x637C810 VA: 0x18637E210 Slot: 6
+	public void Reset() { }
+
+	// RVA: 0x637E220 Offset: 0x637C820 VA: 0x18637E220 Slot: 5
+	private object System.Collections.IEnumerator.get_Current() { }
+
+	// RVA: 0x637E170 Offset: 0x637C770 VA: 0x18637E170
+	public static InputManagerProvider.ButtonEventsIterator FromState(bool previous, bool down, bool up, bool current) { }
+}
+
+public struct InputManagerProvider.Configuration // TypeDefIndex: 35978
+{
+	// Fields
+	public string HorizontalAxis; // 0x0
+	public string VerticalAxis; // 0x8
+	public string SubmitButton; // 0x10
+	public string CancelButton; // 0x18
+	public string NavigateNextButton; // 0x20
+	public string NavigatePreviousButton; // 0x28
+	public float InputActionsPerSecond; // 0x30
+	public float RepeatDelay; // 0x34
+
+	// Methods
+
+	// RVA: 0x637E540 Offset: 0x637CB40 VA: 0x18637E540
+	public static InputManagerProvider.Configuration GetDefaultConfiguration() { }
+}
+
+private class InputManagerProvider.Input : InputManagerProvider.IInput // TypeDefIndex: 35980
+{
+	// Properties
+	public string compositionString { get; }
+	public bool touchSupported { get; }
+	public int touchCount { get; }
+	public bool mousePresent { get; }
+	public Vector3 mousePosition { get; }
+	public Vector2 mouseScrollDelta { get; }
+
+	// Methods
+
+	// RVA: 0x6385D00 Offset: 0x6384300 VA: 0x186385D00 Slot: 4
+	public string get_compositionString() { }
+
+	// RVA: 0x6385C30 Offset: 0x6384230 VA: 0x186385C30 Slot: 5
+	public bool GetKey(KeyCode key) { }
+
+	// RVA: 0x6385C20 Offset: 0x6384220 VA: 0x186385C20 Slot: 6
+	public bool GetButtonDown(string button) { }
+
+	// RVA: 0x6385C10 Offset: 0x6384210 VA: 0x186385C10 Slot: 7
+	public float GetAxisRaw(string axis) { }
+
+	// RVA: 0x6385C40 Offset: 0x6384240 VA: 0x186385C40 Slot: 8
+	public PenData GetLastPenContactEvent() { }
+
+	// RVA: 0x6385D70 Offset: 0x6384370 VA: 0x186385D70 Slot: 9
+	public bool get_touchSupported() { }
+
+	// RVA: 0x6385D60 Offset: 0x6384360 VA: 0x186385D60 Slot: 10
+	public int get_touchCount() { }
+
+	// RVA: 0x6385CB0 Offset: 0x63842B0 VA: 0x186385CB0 Slot: 11
+	public Touch GetTouch(int index) { }
+
+	// RVA: 0x6385D40 Offset: 0x6384340 VA: 0x186385D40 Slot: 12
+	public bool get_mousePresent() { }
+
+	// RVA: 0x6385CA0 Offset: 0x63842A0 VA: 0x186385CA0 Slot: 13
+	public bool GetMouseButton(int button) { }
+
+	// RVA: 0x6385C80 Offset: 0x6384280 VA: 0x186385C80 Slot: 14
+	public bool GetMouseButtonDown(int button) { }
+
+	// RVA: 0x6385C90 Offset: 0x6384290 VA: 0x186385C90 Slot: 15
+	public bool GetMouseButtonUp(int button) { }
+
+	// RVA: 0x6385D10 Offset: 0x6384310 VA: 0x186385D10 Slot: 16
+	public Vector3 get_mousePosition() { }
+
+	// RVA: 0x6385D50 Offset: 0x6384350 VA: 0x186385D50 Slot: 17
+	public Vector2 get_mouseScrollDelta() { }
+
+	// RVA: 0x7AA710 Offset: 0x7A8D10 VA: 0x1807AA710
+	public void .ctor() { }
+}
+
+private class InputManagerProvider.Time : InputManagerProvider.ITime // TypeDefIndex: 35982
+{
+	// Properties
+	public RationalTime timeAsRational { get; }
+
+	// Methods
+
+	// RVA: 0x6387950 Offset: 0x6385F50 VA: 0x186387950 Slot: 4
+	public RationalTime get_timeAsRational() { }
+
+	// RVA: 0x7AA710 Offset: 0x7A8D10 VA: 0x1807AA710
+	public void .ctor() { }
+}
+
+internal class InputManagerProvider : IEventProviderImpl // TypeDefIndex: 35983
+{
+	// Fields
+	private InputEventPartialProvider _inputEventPartialProvider; // 0x10
+	private string _compositionString; // 0x18
+	private InputManagerProvider.Configuration _configuration; // 0x20
+	private InputManagerProvider.IInput _input; // 0x58
+	private InputManagerProvider.ITime _time; // 0x60
+	private NavigationEventRepeatHelper _navigationEventRepeatHelper; // 0x68
+	private PointerState _mouseState; // 0x70
+	private bool _isPenPresent; // 0x98
+	private bool _seenAtLeastOnePenPosition; // 0x99
+	private Vector2 _lastSeenPenPositionForDetection; // 0x9C
+	private PointerState _penState; // 0xA8
+	private PenData _lastPenData; // 0xD0
+	private Dictionary<int, int> _touchFingerIdToFingerIndex; // 0xF8
+	private int _touchNextFingerIndex; // 0x100
+	private PointerState _touchState; // 0x108
+
+	// Properties
+	private EventModifiers _eventModifiers { get; }
+
+	// Methods
+
+	// RVA: 0x5B79250 Offset: 0x5B77850 VA: 0x185B79250
+	private EventModifiers get__eventModifiers() { }
+
+	// RVA: 0x6385910 Offset: 0x6383F10 VA: 0x186385910
+	public void .ctor() { }
+
+	// RVA: 0x63843B0 Offset: 0x63829B0 VA: 0x1863843B0 Slot: 4
+	public void Initialize() { }
+
+	// RVA: 0x7B3360 Offset: 0x7B1960 VA: 0x1807B3360 Slot: 5
+	public void Shutdown() { }
+
+	// RVA: 0x63853E0 Offset: 0x63839E0 VA: 0x1863853E0 Slot: 6
+	public void Update() { }
+
+	// RVA: 0x6383670 Offset: 0x6381C70 VA: 0x186383670
+	private bool CheckTouchEvents(DiscreteTime currentTime) { }
+
+	// RVA: 0x6383D90 Offset: 0x6382390 VA: 0x186383D90
+	private void DetectPen() { }
+
+	// RVA: 0x6384E40 Offset: 0x6383440 VA: 0x186384E40
+	private static PointerEvent.Button PenStatusToButton(PenStatus status) { }
+
+	// RVA: 0x6383150 Offset: 0x6381750 VA: 0x186383150
+	private bool CheckPenEvent(DiscreteTime currentTime, in PenData currentPenData) { }
+
+	// RVA: 0x6382580 Offset: 0x6380B80 VA: 0x186382580
+	private void CheckMouseEvents(DiscreteTime currentTime, bool muted = False) { }
+
+	// RVA: 0x6382D30 Offset: 0x6381330 VA: 0x186382D30
+	private void CheckMouseScroll(DiscreteTime currentTime) { }
+
+	// RVA: 0x6384C20 Offset: 0x6383220 VA: 0x186384C20
+	private void NextPreviousNavigation(DiscreteTime currentTime) { }
+
+	// RVA: 0x63850A0 Offset: 0x63836A0 VA: 0x1863850A0
+	private void SubmitCancelNavigation(DiscreteTime currentTime) { }
+
+	// RVA: 0x6383E50 Offset: 0x6382450 VA: 0x186383E50
+	private void DirectionNavigation(DiscreteTime currentTime) { }
+
+	// RVA: 0x63822D0 Offset: 0x63808D0 VA: 0x1863822D0
+	private void CheckIfIMEChanged(DiscreteTime currentTime) { }
+
+	// RVA: 0x6384E00 Offset: 0x6383400 VA: 0x186384E00 Slot: 7
+	public void OnFocusChanged(bool focus) { }
+
+	// RVA: 0x63842B0 Offset: 0x63828B0 VA: 0x1863842B0
+	private EventSource GetEventSourceFromPressedKey() { }
+
+	// RVA: 0x63846E0 Offset: 0x6382CE0 VA: 0x1863846E0
+	private bool InputManagerJoystickWasPressed() { }
+
+	// RVA: 0x6384760 Offset: 0x6382D60 VA: 0x186384760
+	private bool InputManagerKeyboardWasPressed() { }
+
+	// RVA: 0x6384500 Offset: 0x6382B00 VA: 0x186384500
+	private float InputManagerGetAxisRawOrDefault(string axisName) { }
+
+	// RVA: 0x63845F0 Offset: 0x6382BF0 VA: 0x1863845F0
+	private bool InputManagerGetButtonDownOrDefault(string axisName) { }
+
+	// RVA: 0x6384E60 Offset: 0x6383460 VA: 0x186384E60
+	private ValueTuple<Vector2, bool> ReadCurrentNavigationMoveVector() { }
+
+	// RVA: 0x6385350 Offset: 0x6383950 VA: 0x186385350
+	private IMECompositionEvent ToIMECompositionEvent(DiscreteTime currentTime, string compositionString) { }
+
+	// RVA: 0x272D400 Offset: 0x272BA00 VA: 0x18272D400
+	internal static float TiltToAzimuth(Vector2 tilt) { }
+
+	// RVA: 0x2729D20 Offset: 0x2728320 VA: 0x182729D20
+	internal static Vector2 AzimuthAndAlitutudeToTilt(float altitude, float azimuth) { }
+
+	// RVA: 0x272D3B0 Offset: 0x272B9B0 VA: 0x18272D3B0
+	internal static float TiltToAltitude(Vector2 tilt) { }
+
+	// RVA: 0x63847E0 Offset: 0x6382DE0 VA: 0x1863847E0
+	private static Vector2 MultiDisplayBottomLeftToPanelPosition(Vector2 position, out int targetDisplay) { }
+
+	// RVA: 0x6384A70 Offset: 0x6383070 VA: 0x186384A70
+	private static Vector2 MultiDisplayToLocalScreenPosition(Vector2 position, out Nullable<int> targetDisplay) { }
+
+	// RVA: 0x6384FC0 Offset: 0x63835C0 VA: 0x186384FC0
+	private static Vector2 ScreenBottomLeftToPanelPosition(Vector2 position, int targetDisplay) { }
+
+	// RVA: 0x6384FA0 Offset: 0x63835A0 VA: 0x186384FA0
+	private static Vector2 ScreenBottomLeftToPanelDelta(Vector2 delta) { }
+}
+
+public class StartGameError.ResourceManagerError : StartGameError.Error, IEquatable<StartGameError.ResourceManagerError> // TypeDefIndex: 36020
+{
+	// Properties
+	[CompilerGenerated]
+	protected override Type EqualityContract { get; }
+	public override StartGameErrorCode Code { get; }
+
+	// Methods
+
+	[NullableContext(0)]
+	// RVA: 0x9031A0 Offset: 0x9017A0 VA: 0x1809031A0
+	public void .ctor(string Reason) { }
+
+	[CompilerGenerated]
+	// RVA: 0x908B80 Offset: 0x907180 VA: 0x180908B80 Slot: 5
+	protected override Type get_EqualityContract() { }
+
+	// RVA: 0x908B70 Offset: 0x907170 VA: 0x180908B70 Slot: 6
+	public override StartGameErrorCode get_Code() { }
+
+	[CompilerGenerated]
+	// RVA: 0x908A10 Offset: 0x907010 VA: 0x180908A10 Slot: 3
+	public override string ToString() { }
+
+	[CompilerGenerated]
+	// RVA: 0x902FF0 Offset: 0x9015F0 VA: 0x180902FF0 Slot: 7
+	protected override bool PrintMembers(StringBuilder builder) { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x903260 Offset: 0x901860 VA: 0x180903260
+	public static bool op_Inequality(StartGameError.ResourceManagerError left, StartGameError.ResourceManagerError right) { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x903230 Offset: 0x901830 VA: 0x180903230
+	public static bool op_Equality(StartGameError.ResourceManagerError left, StartGameError.ResourceManagerError right) { }
+
+	[CompilerGenerated]
+	// RVA: 0x902FE0 Offset: 0x9015E0 VA: 0x180902FE0 Slot: 2
+	public override int GetHashCode() { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x908980 Offset: 0x906F80 VA: 0x180908980 Slot: 0
+	public override bool Equals(object obj) { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x902F20 Offset: 0x901520 VA: 0x180902F20 Slot: 11
+	public sealed override bool Equals(StartGameError.Error other) { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x902FD0 Offset: 0x9015D0 VA: 0x180902FD0 Slot: 13
+	public virtual bool Equals(StartGameError.ResourceManagerError other) { }
+
+	[CompilerGenerated]
+	// RVA: 0x908B00 Offset: 0x907100 VA: 0x180908B00 Slot: 9
+	public override StartGameError <Clone>$() { }
+
+	[CompilerGenerated]
+	// RVA: 0x903160 Offset: 0x901760 VA: 0x180903160
+	protected void .ctor(StartGameError.ResourceManagerError original) { }
+
+	[NullableContext(0)]
+	[CompilerGenerated]
+	// RVA: 0x902F00 Offset: 0x901500 VA: 0x180902F00
+	public void Deconstruct(out string Reason) { }
+}
+
+public class StartGameError.SteamInitializationError : StartGameError.Error, IEquatable<StartGameError.SteamInitializationError> // TypeDefIndex: 36021
+{
+	// Properties
+	[CompilerGenerated]
+	protected override Type EqualityContract { get; }
+	public override StartGameErrorCode Code { get; }
+
+	// Methods
+
+	[NullableContext(0)]
+	// RVA: 0x9031A0 Offset: 0x9017A0 VA: 0x1809031A0
+	public void .ctor(string Reason) { }
+
+	[CompilerGenerated]
+	// RVA: 0x90A050 Offset: 0x908650 VA: 0x18090A050 Slot: 5
+	protected override Type get_EqualityContract() { }
+
+	// RVA: 0x90A040 Offset: 0x908640 VA: 0x18090A040 Slot: 6
+	public override StartGameErrorCode get_Code() { }
+
+	[CompilerGenerated]
+	// RVA: 0x909EE0 Offset: 0x9084E0 VA: 0x180909EE0 Slot: 3
+	public override string ToString() { }
+
+	[CompilerGenerated]
+	// RVA: 0x902FF0 Offset: 0x9015F0 VA: 0x180902FF0 Slot: 7
+	protected override bool PrintMembers(StringBuilder builder) { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x903260 Offset: 0x901860 VA: 0x180903260
+	public static bool op_Inequality(StartGameError.SteamInitializationError left, StartGameError.SteamInitializationError right) { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x903230 Offset: 0x901830 VA: 0x180903230
+	public static bool op_Equality(StartGameError.SteamInitializationError left, StartGameError.SteamInitializationError right) { }
+
+	[CompilerGenerated]
+	// RVA: 0x902FE0 Offset: 0x9015E0 VA: 0x180902FE0 Slot: 2
+	public override int GetHashCode() { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x909E50 Offset: 0x908450 VA: 0x180909E50 Slot: 0
+	public override bool Equals(object obj) { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x902F20 Offset: 0x901520 VA: 0x180902F20 Slot: 11
+	public sealed override bool Equals(StartGameError.Error other) { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x902FD0 Offset: 0x9015D0 VA: 0x180902FD0 Slot: 13
+	public virtual bool Equals(StartGameError.SteamInitializationError other) { }
+
+	[CompilerGenerated]
+	// RVA: 0x909FD0 Offset: 0x9085D0 VA: 0x180909FD0 Slot: 9
+	public override StartGameError <Clone>$() { }
+
+	[CompilerGenerated]
+	// RVA: 0x903160 Offset: 0x901760 VA: 0x180903160
+	protected void .ctor(StartGameError.SteamInitializationError original) { }
+
+	[NullableContext(0)]
+	[CompilerGenerated]
+	// RVA: 0x902F00 Offset: 0x901500 VA: 0x180902F00
+	public void Deconstruct(out string Reason) { }
+}
+
+public class StartGameError.SteamAuthTicketInvalidError : StartGameError, IEquatable<StartGameError.SteamAuthTicketInvalidError> // TypeDefIndex: 36022
+{
+	// Fields
+	[CompilerGenerated]
+	private readonly bool <LoggedOn>k__BackingField; // 0x10
+
+	// Properties
+	[CompilerGenerated]
+	protected override Type EqualityContract { get; }
+	public bool LoggedOn { get; set; }
+	public override StartGameErrorCode Code { get; }
+
+	// Methods
+
+	// RVA: 0x909BB0 Offset: 0x9081B0 VA: 0x180909BB0
+	public void .ctor(bool LoggedOn) { }
+
+	[CompilerGenerated]
+	// RVA: 0x909BD0 Offset: 0x9081D0 VA: 0x180909BD0 Slot: 5
+	protected override Type get_EqualityContract() { }
+
+	[CompilerGenerated]
+	// RVA: 0x8BC3A0 Offset: 0x8BA9A0 VA: 0x1808BC3A0
+	public bool get_LoggedOn() { }
+
+	[CompilerGenerated]
+	// RVA: 0x8BC3B0 Offset: 0x8BA9B0 VA: 0x1808BC3B0
+	public void set_LoggedOn(bool value) { }
+
+	// RVA: 0x909BC0 Offset: 0x9081C0 VA: 0x180909BC0 Slot: 6
+	public override StartGameErrorCode get_Code() { }
+
+	[CompilerGenerated]
+	// RVA: 0x909A10 Offset: 0x908010 VA: 0x180909A10 Slot: 3
+	public override string ToString() { }
+
+	[CompilerGenerated]
+	// RVA: 0x909940 Offset: 0x907F40 VA: 0x180909940 Slot: 7
+	protected override bool PrintMembers(StringBuilder builder) { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x903750 Offset: 0x901D50 VA: 0x180903750
+	public static bool op_Inequality(StartGameError.SteamAuthTicketInvalidError left, StartGameError.SteamAuthTicketInvalidError right) { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x903720 Offset: 0x901D20 VA: 0x180903720
+	public static bool op_Equality(StartGameError.SteamAuthTicketInvalidError left, StartGameError.SteamAuthTicketInvalidError right) { }
+
+	[CompilerGenerated]
+	// RVA: 0x9098C0 Offset: 0x907EC0 VA: 0x1809098C0 Slot: 2
+	public override int GetHashCode() { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x909720 Offset: 0x907D20 VA: 0x180909720 Slot: 0
+	public override bool Equals(object obj) { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x902F20 Offset: 0x901520 VA: 0x180902F20 Slot: 8
+	public sealed override bool Equals(StartGameError other) { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x9097B0 Offset: 0x907DB0 VA: 0x1809097B0 Slot: 11
+	public virtual bool Equals(StartGameError.SteamAuthTicketInvalidError other) { }
+
+	[CompilerGenerated]
+	// RVA: 0x909B00 Offset: 0x908100 VA: 0x180909B00 Slot: 9
+	public override StartGameError <Clone>$() { }
+
+	[CompilerGenerated]
+	// RVA: 0x909B70 Offset: 0x908170 VA: 0x180909B70
+	protected void .ctor(StartGameError.SteamAuthTicketInvalidError original) { }
+
+	[CompilerGenerated]
+	// RVA: 0x909710 Offset: 0x907D10 VA: 0x180909710
+	public void Deconstruct(out bool LoggedOn) { }
+}
+
+public class StartGameError.SteamAuthTicketFailedError : StartGameError, IEquatable<StartGameError.SteamAuthTicketFailedError> // TypeDefIndex: 36023
+{
+	// Fields
+	[CompilerGenerated]
+	private readonly string <Result>k__BackingField; // 0x10
+
+	// Properties
+	[Nullable(1)]
+	[CompilerGenerated]
+	protected override Type EqualityContract { get; }
+	public string Result { get; set; }
+	public override StartGameErrorCode Code { get; }
+
+	// Methods
+
+	// RVA: 0x9031A0 Offset: 0x9017A0 VA: 0x1809031A0
+	public void .ctor(string Result) { }
+
+	[NullableContext(1)]
+	[CompilerGenerated]
+	// RVA: 0x9096C0 Offset: 0x907CC0 VA: 0x1809096C0 Slot: 5
+	protected override Type get_EqualityContract() { }
+
+	[CompilerGenerated]
+	// RVA: 0x7EC6B0 Offset: 0x7EACB0 VA: 0x1807EC6B0
+	public string get_Result() { }
+
+	[CompilerGenerated]
+	// RVA: 0x7EC730 Offset: 0x7EAD30 VA: 0x1807EC730
+	public void set_Result(string value) { }
+
+	// RVA: 0x9096B0 Offset: 0x907CB0 VA: 0x1809096B0 Slot: 6
+	public override StartGameErrorCode get_Code() { }
+
+	[NullableContext(1)]
+	[CompilerGenerated]
+	// RVA: 0x909550 Offset: 0x907B50 VA: 0x180909550 Slot: 3
+	public override string ToString() { }
+
+	[NullableContext(1)]
+	[CompilerGenerated]
+	// RVA: 0x9094B0 Offset: 0x907AB0 VA: 0x1809094B0 Slot: 7
+	protected override bool PrintMembers(StringBuilder builder) { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x903750 Offset: 0x901D50 VA: 0x180903750
+	public static bool op_Inequality(StartGameError.SteamAuthTicketFailedError left, StartGameError.SteamAuthTicketFailedError right) { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x903720 Offset: 0x901D20 VA: 0x180903720
+	public static bool op_Equality(StartGameError.SteamAuthTicketFailedError left, StartGameError.SteamAuthTicketFailedError right) { }
+
+	[CompilerGenerated]
+	// RVA: 0x909430 Offset: 0x907A30 VA: 0x180909430 Slot: 2
+	public override int GetHashCode() { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x9093A0 Offset: 0x9079A0 VA: 0x1809093A0 Slot: 0
+	public override bool Equals(object obj) { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x902F20 Offset: 0x901520 VA: 0x180902F20 Slot: 8
+	public sealed override bool Equals(StartGameError other) { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x909290 Offset: 0x907890 VA: 0x180909290 Slot: 11
+	public virtual bool Equals(StartGameError.SteamAuthTicketFailedError other) { }
+
+	[NullableContext(1)]
+	[CompilerGenerated]
+	// RVA: 0x909640 Offset: 0x907C40 VA: 0x180909640 Slot: 9
+	public override StartGameError <Clone>$() { }
+
+	[CompilerGenerated]
+	// RVA: 0x903160 Offset: 0x901760 VA: 0x180903160
+	protected void .ctor(StartGameError.SteamAuthTicketFailedError original) { }
+
+	[CompilerGenerated]
+	// RVA: 0x902F00 Offset: 0x901500 VA: 0x180902F00
+	public void Deconstruct(out string Result) { }
+}
+
+public class StartGameError.SteamAuthTicketTimeoutError : StartGameError, IEquatable<StartGameError.SteamAuthTicketTimeoutError> // TypeDefIndex: 36024
+{
+	// Properties
+	[CompilerGenerated]
+	protected override Type EqualityContract { get; }
+	public override StartGameErrorCode Code { get; }
+
+	// Methods
+
+	[CompilerGenerated]
+	// RVA: 0x909E00 Offset: 0x908400 VA: 0x180909E00 Slot: 5
+	protected override Type get_EqualityContract() { }
+
+	// RVA: 0x909DF0 Offset: 0x9083F0 VA: 0x180909DF0 Slot: 6
+	public override StartGameErrorCode get_Code() { }
+
+	[CompilerGenerated]
+	// RVA: 0x909CB0 Offset: 0x9082B0 VA: 0x180909CB0 Slot: 3
+	public override string ToString() { }
+
+	[CompilerGenerated]
+	// RVA: 0x903FD0 Offset: 0x9025D0 VA: 0x180903FD0 Slot: 7
+	protected override bool PrintMembers(StringBuilder builder) { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x903750 Offset: 0x901D50 VA: 0x180903750
+	public static bool op_Inequality(StartGameError.SteamAuthTicketTimeoutError left, StartGameError.SteamAuthTicketTimeoutError right) { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x903720 Offset: 0x901D20 VA: 0x180903720
+	public static bool op_Equality(StartGameError.SteamAuthTicketTimeoutError left, StartGameError.SteamAuthTicketTimeoutError right) { }
+
+	[CompilerGenerated]
+	// RVA: 0x903FC0 Offset: 0x9025C0 VA: 0x180903FC0 Slot: 2
+	public override int GetHashCode() { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x909C20 Offset: 0x908220 VA: 0x180909C20 Slot: 0
+	public override bool Equals(object obj) { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x902F20 Offset: 0x901520 VA: 0x180902F20 Slot: 8
+	public sealed override bool Equals(StartGameError other) { }
+
+	[NullableContext(2)]
+	[CompilerGenerated]
+	// RVA: 0x903EA0 Offset: 0x9024A0 VA: 0x180903EA0 Slot: 11
+	public virtual bool Equals(StartGameError.SteamAuthTicketTimeoutError other) { }
+
+	[CompilerGenerated]
+	// RVA: 0x909DA0 Offset: 0x9083A0 VA: 0x180909DA0 Slot: 9
+	public override StartGameError <Clone>$() { }
+
+	[CompilerGenerated]
+	// RVA: 0x7AA710 Offset: 0x7A8D10 VA: 0x1807AA710
+	protected void .ctor(StartGameError.SteamAuthTicketTimeoutError original) { }
+
+	// RVA: 0x7AA710 Offset: 0x7A8D10 VA: 0x1807AA710
+	public void .ctor() { }
+}
+
+public class ControllerColliderHit // TypeDefIndex: 36043
+{
+	// Fields
+	internal CharacterController m_Controller; // 0x10
+	internal Collider m_Collider; // 0x18
+	internal Vector3 m_Point; // 0x20
+	internal Vector3 m_Normal; // 0x2C
+	internal Vector3 m_MoveDirection; // 0x38
+	internal float m_MoveLength; // 0x44
+	internal int m_Push; // 0x48
+}
+
+public class CharacterController : Collider // TypeDefIndex: 36044
+{}
+
+private struct HierarchyNodeTypeHandlerBase.ConstructorScope : IDisposable // TypeDefIndex: 36111
+{
+	// Fields
+	[NoAutoStaticsCleanup]
+	[ThreadStatic]
+	private static IntPtr m_Ptr; // 0x80000000
+	[NoAutoStaticsCleanup]
+	[ThreadStatic]
+	private static Hierarchy m_Hierarchy; // 0x80000008
+	[NoAutoStaticsCleanup]
+	[ThreadStatic]
+	private static HierarchyCommandList m_CommandList; // 0x80000010
+
+	// Properties
+	private static IntPtr Ptr { set; }
+	private static Hierarchy Hierarchy { set; }
+	private static HierarchyCommandList CommandList { set; }
+
+	// Methods
+
+	// RVA: 0x6350EE0 Offset: 0x634F4E0 VA: 0x186350EE0
+	private static void set_Ptr(IntPtr value) { }
+
+	// RVA: 0x6350E80 Offset: 0x634F480 VA: 0x186350E80
+	private static void set_Hierarchy(Hierarchy value) { }
+
+	// RVA: 0x6350E20 Offset: 0x634F420 VA: 0x186350E20
+	private static void set_CommandList(HierarchyCommandList value) { }
+
+	// RVA: 0x6350D40 Offset: 0x634F340 VA: 0x186350D40
+	public void .ctor(IntPtr nativePtr, Hierarchy hierarchy, HierarchyCommandList cmdList) { }
+
+	// RVA: 0x6350C70 Offset: 0x634F270 VA: 0x186350C70 Slot: 4
+	public void Dispose() { }
+}
+
+internal sealed class HierarchyViewModelNodesEnumerable.Predicate : MulticastDelegate // TypeDefIndex: 36118
+{
+	// Methods
+
+	// RVA: 0x63581A0 Offset: 0x63567A0 VA: 0x1863581A0
+	public void .ctor(object object, IntPtr method) { }
+
+	// RVA: 0x837100 Offset: 0x835700 VA: 0x180837100 Slot: 13
+	public virtual bool Invoke(in HierarchyNode node, HierarchyNodeFlags flags) { }
+}
+
+public struct HierarchyViewModelNodesEnumerable.Enumerator // TypeDefIndex: 36119
+{
+	// Fields
+	private readonly HierarchyViewModel m_HierarchyViewModel; // 0x0
+	private readonly HierarchyViewModelNodesEnumerable.Predicate m_Predicate; // 0x8
+	private readonly HierarchyNodeFlags m_Flags; // 0x10
+	private readonly ReadOnlyNativeVector<HierarchyFlattenedNode> m_FlattenedNodes; // 0x18
+	private readonly int m_Version; // 0x28
+	private int m_Index; // 0x2C
+
+	// Properties
+	[IsReadOnly]
+	public HierarchyNode Current { get; }
+
+	// Methods
+
+	// RVA: 0x63514E0 Offset: 0x634FAE0 VA: 0x1863514E0
+	internal void .ctor(HierarchyViewModelNodesEnumerable enumerable) { }
+
+	// RVA: 0x6351730 Offset: 0x634FD30 VA: 0x186351730
+	public ref HierarchyNode get_Current() { }
+
+	// RVA: 0x6351150 Offset: 0x634F750 VA: 0x186351150
+	public bool MoveNext() { }
+
+	// RVA: 0x63506A0 Offset: 0x634ECA0 VA: 0x1863506A0
+	private void ThrowIfVersionChanged() { }
+}
+
+public struct HierarchyViewModelNodesEnumerable // TypeDefIndex: 36120
+{
+	// Fields
+	private readonly HierarchyViewModel m_HierarchyViewModel; // 0x0
+	private readonly HierarchyViewModelNodesEnumerable.Predicate m_Predicate; // 0x8
+	private readonly HierarchyNodeFlags m_Flags; // 0x10
+
+	// Methods
+
+	// RVA: 0x6355640 Offset: 0x6353C40 VA: 0x186355640
+	internal void .ctor(HierarchyViewModel viewModel, HierarchyNodeFlags flags, HierarchyViewModelNodesEnumerable.Predicate predicate) { }
+
+	// RVA: 0x63555A0 Offset: 0x6353BA0 VA: 0x1863555A0
+	public HierarchyViewModelNodesEnumerable.Enumerator GetEnumerator() { }
+}
+
+internal static class HierarchyViewModel.BindingsMarshaller // TypeDefIndex: 36143
+{
+	// Methods
+
+	// RVA: 0xE9B920 Offset: 0xE99F20 VA: 0x180E9B920
+	public static IntPtr ConvertToUnmanaged(HierarchyViewModel viewModel) { }
+}
+
+public sealed class HierarchyViewModel.FlagsChangedEventHandler : MulticastDelegate // TypeDefIndex: 36144
+{
+	// Methods
+
+	// RVA: 0xEE5680 Offset: 0xEE3C80 VA: 0x180EE5680
+	public void .ctor(object object, IntPtr method) { }
+
+	// RVA: 0x7AB070 Offset: 0x7A9670 VA: 0x1807AB070 Slot: 13
+	public virtual void Invoke(HierarchyNodeFlags flags) { }
+}
+
+public struct HierarchyViewModel.Enumerator // TypeDefIndex: 36145
+{
+	// Fields
+	private readonly HierarchyViewModel m_ViewModel; // 0x0
+	private readonly ReadOnlyNativeVector<HierarchyNode> m_Nodes; // 0x8
+	private readonly int m_Version; // 0x18
+	private int m_Index; // 0x1C
+
+	// Properties
+	[IsReadOnly]
+	public HierarchyNode Current { get; }
+
+	// Methods
+
+	// RVA: 0x6351490 Offset: 0x634FA90 VA: 0x186351490
+	internal void .ctor(HierarchyViewModel hierarchyViewModel) { }
+
+	// RVA: 0x6351780 Offset: 0x634FD80 VA: 0x186351780
+	public ref HierarchyNode get_Current() { }
+
+	// RVA: 0x63510D0 Offset: 0x634F6D0 VA: 0x1863510D0
+	public bool MoveNext() { }
+}
+
+public sealed class HierarchyViewModel : IDisposable // TypeDefIndex: 36146
+{
+	// Fields
+	private IntPtr m_Ptr; // 0x10
+	internal readonly Hierarchy m_Hierarchy; // 0x18
+	internal readonly HierarchyFlattened m_HierarchyFlattened; // 0x20
+	private ReadOnlyNativeVector<HierarchyFlattenedNode> m_FlattenedNodes; // 0x28
+	private ReadOnlyNativeVector<HierarchyNode> m_Nodes; // 0x38
+	private int m_Version; // 0x48
+	private readonly bool m_IsOwner; // 0x4C
+	[DebuggerBrowsable(0)]
+	[CompilerGenerated]
+	private HierarchyViewModel.FlagsChangedEventHandler FlagsChanged; // 0x50
+	[DebuggerBrowsable(0)]
+	[CompilerGenerated]
+	private IHierarchySearchQueryParser <QueryParser>k__BackingField; // 0x58
+
+	// Properties
+	public bool IsCreated { get; }
+	public int Count { get; }
+	public bool UpdateNeeded { get; }
+	internal ReadOnlyNativeVector<HierarchyFlattenedNode> FlattenedNodes { get; }
+	internal int Version { get; }
+	internal IHierarchySearchQueryParser QueryParser { set; }
+	internal HierarchySearchQueryDescriptor Query { get; }
+	[IsReadOnly]
+	public HierarchyNode Item { get; }
+
+	// Methods
+
+	// RVA: 0x6352AD0 Offset: 0x63510D0 VA: 0x186352AD0
+	public bool get_IsCreated() { }
+
+	// RVA: 0x6356B30 Offset: 0x6355130 VA: 0x186356B30
+	public int get_Count() { }
+
+	[NativeMethod("UpdateNeeded", IsThreadSafe = True)]
+	// RVA: 0x6356CA0 Offset: 0x63552A0 VA: 0x186356CA0
+	public bool get_UpdateNeeded() { }
+
+	// RVA: 0xBD0D70 Offset: 0xBCF370 VA: 0x180BD0D70
+	internal ReadOnlyNativeVector<HierarchyFlattenedNode> get_FlattenedNodes() { }
+
+	[VisibleToOtherModules(new[] { "UnityEngine.HierarchyModule" })]
+	// RVA: 0x9984F0 Offset: 0x996AF0 VA: 0x1809984F0
+	internal int get_Version() { }
+
+	[VisibleToOtherModules(new[] { "UnityEditor.HierarchyModule" })]
+	[CompilerGenerated]
+	// RVA: 0x927300 Offset: 0x925900 VA: 0x180927300
+	internal void set_QueryParser(IHierarchySearchQueryParser value) { }
+
+	[VisibleToOtherModules(new[] { "UnityEngine.HierarchyModule" })]
+	[NativeMethod(IsThreadSafe = True)]
+	// RVA: 0x6356C00 Offset: 0x6355200 VA: 0x186356C00
+	internal HierarchySearchQueryDescriptor get_Query() { }
+
+	// RVA: 0x6356950 Offset: 0x6354F50 VA: 0x186356950
+	public void .ctor(HierarchyFlattened hierarchyFlattened, HierarchyNodeFlags defaultFlags = 0) { }
+
+	// RVA: 0x6356810 Offset: 0x6354E10 VA: 0x186356810
+	private void .ctor(IntPtr nativePtr, HierarchyFlattened hierarchyFlattened, IntPtr flattenedNodesPtr, int flattenedNodesCount, IntPtr nodesPtr, int nodesCount, int version) { }
+
+	// RVA: 0x6355EE0 Offset: 0x63544E0 VA: 0x186355EE0 Slot: 1
+	protected override void Finalize() { }
+
+	// RVA: 0x6355C40 Offset: 0x6354240 VA: 0x186355C40 Slot: 4
+	public void Dispose() { }
+
+	// RVA: 0x6355CE0 Offset: 0x63542E0 VA: 0x186355CE0
+	private void Dispose(bool disposing) { }
+
+	// RVA: 0x6356B70 Offset: 0x6355170 VA: 0x186356B70
+	public ref HierarchyNode get_Item(int index) { }
+
+	[NativeMethod(IsThreadSafe = True, ThrowsException = True)]
+	// RVA: 0x63561E0 Offset: 0x63547E0 VA: 0x1863561E0
+	public int IndexOf(in HierarchyNode node) { }
+
+	[NativeMethod(IsThreadSafe = True, ThrowsException = True)]
+	// RVA: 0x6355930 Offset: 0x6353F30 VA: 0x186355930
+	public bool Contains(in HierarchyNode node) { }
+
+	// RVA: 0x6356480 Offset: 0x6354A80 VA: 0x186356480
+	public void SetFlags(HierarchyNodeFlags flags) { }
+
+	// RVA: 0x6356540 Offset: 0x6354B40 VA: 0x186356540
+	public void SetFlags(in HierarchyNode node, HierarchyNodeFlags flags) { }
+
+	// RVA: 0x6356620 Offset: 0x6354C20 VA: 0x186356620
+	public void SetFlagsRecursive(in HierarchyNode node, HierarchyNodeFlags flags, HierarchyTraversalDirection direction) { }
+
+	// RVA: 0x6356120 Offset: 0x6354720 VA: 0x186356120
+	public bool HasAllFlags(in HierarchyNode node, HierarchyNodeFlags flags) { }
+
+	// RVA: 0x6355780 Offset: 0x6353D80 VA: 0x186355780
+	public void ClearFlags(in HierarchyNode node, HierarchyNodeFlags flags) { }
+
+	// RVA: 0x6355860 Offset: 0x6353E60 VA: 0x186355860
+	public void ClearFlagsRecursive(in HierarchyNode node, HierarchyNodeFlags flags, HierarchyTraversalDirection direction) { }
+
+	// RVA: 0x6355D50 Offset: 0x6354350 VA: 0x186355D50
+	public HierarchyViewModelNodesEnumerable EnumerateNodesWithAllFlags(HierarchyNodeFlags flags) { }
+
+	[NativeMethod(IsThreadSafe = True)]
+	// RVA: 0x63567B0 Offset: 0x6354DB0 VA: 0x1863567B0
+	public void Update() { }
+
+	// RVA: 0x6356060 Offset: 0x6354660 VA: 0x186356060
+	public HierarchyViewModel.Enumerator GetEnumerator() { }
+
+	// RVA: 0x6355F90 Offset: 0x6354590 VA: 0x186355F90
+	internal static HierarchyViewModel FromIntPtr(IntPtr handlePtr) { }
+
+	[FreeFunction("HierarchyViewModelBindings::Create", IsThreadSafe = True)]
+	// RVA: 0x6355B90 Offset: 0x6354190 VA: 0x186355B90
+	private static IntPtr Create(IntPtr handlePtr, HierarchyFlattened hierarchyFlattened, HierarchyNodeFlags defaultFlags, out IntPtr nodesPtr, out int nodesCount, out IntPtr indicesPtr, out int indicesCount, out int version) { }
+
+	[FreeFunction("HierarchyViewModelBindings::Destroy", IsThreadSafe = True)]
+	// RVA: 0x6355C00 Offset: 0x6354200 VA: 0x186355C00
+	private static void Destroy(IntPtr nativePtr) { }
+
+	[FreeFunction("HierarchyViewModelBindings::SetFlagsAll", HasExplicitThis = True, IsThreadSafe = True, ThrowsException = True)]
+	// RVA: 0x6356480 Offset: 0x6354A80 VA: 0x186356480
+	private void SetFlagsAll(HierarchyNodeFlags flags) { }
+
+	[FreeFunction("HierarchyViewModelBindings::SetFlagsNode", HasExplicitThis = True, IsThreadSafe = True, ThrowsException = True)]
+	// RVA: 0x6356540 Offset: 0x6354B40 VA: 0x186356540
+	private void SetFlagsNode(in HierarchyNode node, HierarchyNodeFlags flags) { }
+
+	[FreeFunction("HierarchyViewModelBindings::SetFlagsRecursiveNode", HasExplicitThis = True, IsThreadSafe = True, ThrowsException = True)]
+	// RVA: 0x6356620 Offset: 0x6354C20 VA: 0x186356620
+	private void SetFlagsRecursiveNode(in HierarchyNode node, HierarchyNodeFlags flags, HierarchyTraversalDirection direction) { }
+
+	[FreeFunction("HierarchyViewModelBindings::HasAllFlagsNode", HasExplicitThis = True, IsThreadSafe = True, ThrowsException = True)]
+	// RVA: 0x6356120 Offset: 0x6354720 VA: 0x186356120
+	private bool HasAllFlagsNode(in HierarchyNode node, HierarchyNodeFlags flags) { }
+
+	[FreeFunction("HierarchyViewModelBindings::ClearFlagsNode", HasExplicitThis = True, IsThreadSafe = True, ThrowsException = True)]
+	// RVA: 0x6355780 Offset: 0x6353D80 VA: 0x186355780
+	private void ClearFlagsNode(in HierarchyNode node, HierarchyNodeFlags flags) { }
+
+	[FreeFunction("HierarchyViewModelBindings::ClearFlagsRecursiveNode", HasExplicitThis = True, IsThreadSafe = True, ThrowsException = True)]
+	// RVA: 0x6355860 Offset: 0x6353E60 VA: 0x186355860
+	private void ClearFlagsRecursiveNode(in HierarchyNode node, HierarchyNodeFlags flags, HierarchyTraversalDirection direction) { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x6355990 Offset: 0x6353F90 VA: 0x186355990
+	private static IntPtr CreateHierarchyViewModel(IntPtr nativePtr, IntPtr flattenedPtr, IntPtr flattenedNodesPtr, int flattenedNodesCount, IntPtr nodesPtr, int nodesCount, int version) { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x63566A0 Offset: 0x6354CA0 VA: 0x1863566A0
+	private static void UpdateHierarchyViewModel(IntPtr handlePtr, IntPtr flattenedNodesPtr, int flattenedNodesCount, IntPtr nodesPtr, int nodesCount, int version) { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x6356240 Offset: 0x6354840 VA: 0x186356240
+	private static void InvokeFlagsChanged(IntPtr handlePtr, HierarchyNodeFlags flags) { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x6356280 Offset: 0x6354880 VA: 0x186356280
+	private static void SearchBegin(IntPtr handlePtr) { }
+
+	// RVA: 0x6356C60 Offset: 0x6355260 VA: 0x186356C60
+	private static bool get_UpdateNeeded_Injected(IntPtr _unity_self) { }
+
+	// RVA: 0x6356BC0 Offset: 0x63551C0 VA: 0x186356BC0
+	private static HierarchySearchQueryDescriptor get_Query_Injected(IntPtr _unity_self) { }
+
+	// RVA: 0x6356190 Offset: 0x6354790 VA: 0x186356190
+	private static int IndexOf_Injected(IntPtr _unity_self, in HierarchyNode node) { }
+
+	// RVA: 0x63558E0 Offset: 0x6353EE0 VA: 0x1863558E0
+	private static bool Contains_Injected(IntPtr _unity_self, in HierarchyNode node) { }
+
+	// RVA: 0x6356770 Offset: 0x6354D70 VA: 0x186356770
+	private static void Update_Injected(IntPtr _unity_self) { }
+
+	// RVA: 0x6355B20 Offset: 0x6354120 VA: 0x186355B20
+	private static IntPtr Create_Injected(IntPtr handlePtr, IntPtr hierarchyFlattened, HierarchyNodeFlags defaultFlags, out IntPtr nodesPtr, out int nodesCount, out IntPtr indicesPtr, out int indicesCount, out int version) { }
+
+	// RVA: 0x6356440 Offset: 0x6354A40 VA: 0x186356440
+	private static void SetFlagsAll_Injected(IntPtr _unity_self, HierarchyNodeFlags flags) { }
+
+	// RVA: 0x63564E0 Offset: 0x6354AE0 VA: 0x1863564E0
+	private static void SetFlagsNode_Injected(IntPtr _unity_self, in HierarchyNode node, HierarchyNodeFlags flags) { }
+
+	// RVA: 0x63565B0 Offset: 0x6354BB0 VA: 0x1863565B0
+	private static void SetFlagsRecursiveNode_Injected(IntPtr _unity_self, in HierarchyNode node, HierarchyNodeFlags flags, HierarchyTraversalDirection direction) { }
+
+	// RVA: 0x63560C0 Offset: 0x63546C0 VA: 0x1863560C0
+	private static bool HasAllFlagsNode_Injected(IntPtr _unity_self, in HierarchyNode node, HierarchyNodeFlags flags) { }
+
+	// RVA: 0x6355720 Offset: 0x6353D20 VA: 0x186355720
+	private static void ClearFlagsNode_Injected(IntPtr _unity_self, in HierarchyNode node, HierarchyNodeFlags flags) { }
+
+	// RVA: 0x63557F0 Offset: 0x6353DF0 VA: 0x1863557F0
+	private static void ClearFlagsRecursiveNode_Injected(IntPtr _unity_self, in HierarchyNode node, HierarchyNodeFlags flags, HierarchyTraversalDirection direction) { }
+}
+
+internal static class UnityWebRequestAsyncOperation.BindingsMarshaller // TypeDefIndex: 36201
+{
+	// Methods
+
+	// RVA: 0x66DADB0 Offset: 0x66D93B0 VA: 0x1866DADB0
+	public static UnityWebRequestAsyncOperation ConvertToManaged(IntPtr ptr) { }
+}
+
+public class UnityWebRequestAsyncOperation : AsyncOperation // TypeDefIndex: 36202
+{
+	// Fields
+	[CompilerGenerated]
+	[DebuggerBrowsable(0)]
+	private UnityWebRequest <webRequest>k__BackingField; // 0x20
+
+	// Properties
+	public UnityWebRequest webRequest { get; set; }
+
+	// Methods
+
+	// RVA: 0x622A500 Offset: 0x6228B00 VA: 0x18622A500
+	private void .ctor(IntPtr ptr) { }
+
+	[CompilerGenerated]
+	// RVA: 0x7AB150 Offset: 0x7A9750 VA: 0x1807AB150
+	public UnityWebRequest get_webRequest() { }
+
+	[CompilerGenerated]
+	// RVA: 0x7AB190 Offset: 0x7A9790 VA: 0x1807AB190
+	internal void set_webRequest(UnityWebRequest value) { }
+}
+
+public struct AkAddressableBankManager.BankHandle : IEquatable<AkAddressableBankManager.BankHandle> // TypeDefIndex: 36260
+{
+	// Fields
+	public WwiseAddressableSoundBank Bank; // 0x0
+	public uint SoundBankId; // 0x8
+	public bool IgnoreRefCount; // 0xC
+	public bool RemoveFromBankDictionary; // 0xD
+	public int RefCount; // 0x10
+
+	// Methods
+
+	// RVA: 0x7B77E0 Offset: 0x7B5DE0 VA: 0x1807B77E0
+	public void .ctor(WwiseAddressableSoundBank bank, bool ignoreRefCount = False, bool removeFromBankDictionary = False) { }
+
+	// RVA: 0x7B7100 Offset: 0x7B5700 VA: 0x1807B7100
+	public void IncRef() { }
+
+	// RVA: 0x7B6F20 Offset: 0x7B5520 VA: 0x1807B6F20
+	public void DecRef(bool ignoreRefCount) { }
+
+	// RVA: 0x7B71A0 Offset: 0x7B57A0 VA: 0x1807B71A0
+	public void UnloadBank() { }
+
+	// RVA: 0x7B7050 Offset: 0x7B5650 VA: 0x1807B7050 Slot: 4
+	public bool Equals(AkAddressableBankManager.BankHandle other) { }
+
+	// RVA: 0x7B7060 Offset: 0x7B5660 VA: 0x1807B7060 Slot: 0
+	public override bool Equals(object obj) { }
+
+	// RVA: 0x7B70F0 Offset: 0x7B56F0 VA: 0x1807B70F0 Slot: 2
+	public override int GetHashCode() { }
+}
+
+private struct AkAddressableBankManager.EventContainer // TypeDefIndex: 36261
+{
+	// Fields
+	public string eventName; // 0x0
+	public object eventObject; // 0x8
+	public string methodName; // 0x10
+	public object[] methodArgs; // 0x18
+	public Type[] methodArgTypes; // 0x20
+}
+
+private sealed class AkAddressableBankManager.<>c // TypeDefIndex: 36262
+{
+	// Fields
+	public static readonly AkAddressableBankManager.<>c <>9; // 0x0
+	public static Func<string, AkAddressableBankManager.BankHandle, AkAddressableBankManager.BankHandle> <>9__32_1; // 0x8
+
+	// Methods
+
+	// RVA: 0x7B9FA0 Offset: 0x7B85A0 VA: 0x1807B9FA0
+	private static void .cctor() { }
+
+	// RVA: 0x7AA710 Offset: 0x7A8D10 VA: 0x1807AA710
+	public void .ctor() { }
+
+	// RVA: 0x7B9F00 Offset: 0x7B8500 VA: 0x1807B9F00
+	internal AkAddressableBankManager.BankHandle <LoadBank>b__32_1(string key, AkAddressableBankManager.BankHandle existingValue) { }
+}
+
+private sealed class AkAddressableBankManager.<>c__DisplayClass32_0 // TypeDefIndex: 36263
+{
+	// Fields
+	public WwiseAddressableSoundBank bank; // 0x10
+
+	// Methods
+
+	// RVA: 0x7AA710 Offset: 0x7A8D10 VA: 0x1807AA710
+	public void .ctor() { }
+
+	// RVA: 0x7B9F40 Offset: 0x7B8540 VA: 0x1807B9F40
+	internal AkAddressableBankManager.BankHandle <LoadBank>b__0(string key) { }
+}
+
+private struct AkAddressableBankManager.<LoadBank>d__32 : IAsyncStateMachine // TypeDefIndex: 36264
+{
+	// Fields
+	public int <>1__state; // 0x0
+	public AsyncTaskMethodBuilder <>t__builder; // 0x8
+	public WwiseAddressableSoundBank bank; // 0x20
+	public bool decodeBank; // 0x28
+	public bool saveDecodedBank; // 0x29
+	public bool addToBankDictionary; // 0x2A
+	public AkAddressableBankManager <>4__this; // 0x30
+	public bool loadAsync; // 0x38
+	private TaskAwaiter <>u__1; // 0x40
+
+	// Methods
+
+	// RVA: 0x7B9210 Offset: 0x7B7810 VA: 0x1807B9210 Slot: 4
+	private void MoveNext() { }
+
+	[DebuggerHidden]
+	// RVA: 0x7B9EA0 Offset: 0x7B84A0 VA: 0x1807B9EA0 Slot: 5
+	private void SetStateMachine(IAsyncStateMachine stateMachine) { }
+}
+
+private struct AkAddressableBankManager.<LoadBankAsync>d__33 : IAsyncStateMachine // TypeDefIndex: 36265
+{
+	// Fields
+	public int <>1__state; // 0x0
+	public AsyncTaskMethodBuilder <>t__builder; // 0x8
+	public AssetReferenceWwiseBankData bankData; // 0x20
+	public bool loadAsync; // 0x28
+	public WwiseAddressableSoundBank bank; // 0x30
+	public AkAddressableBankManager <>4__this; // 0x38
+	private AsyncOperationHandle <asyncHandle>5__2; // 0x40
+	private TaskAwaiter<object> <>u__1; // 0x58
+	private AsyncOperationHandle<IList<WwiseStreamingMediaAsset>> <streamingAssetAsyncHandle>5__3; // 0x60
+	private TaskAwaiter<IList<WwiseStreamingMediaAsset>> <>u__2; // 0x78
+
+	// Methods
+
+	// RVA: 0x7B7E50 Offset: 0x7B6450 VA: 0x1807B7E50 Slot: 4
+	private void MoveNext() { }
+
+	[DebuggerHidden]
+	// RVA: 0x7B91B0 Offset: 0x7B77B0 VA: 0x1807B91B0 Slot: 5
+	private void SetStateMachine(IAsyncStateMachine stateMachine) { }
+}
+
+public class AkAddressableBankManager // TypeDefIndex: 36266
+{
+	// Fields
+	public static ConcurrentDictionary<string, WwiseAddressableSoundBank> m_AddressableBanks; // 0x0
+	public static ConcurrentDictionary<string, string> m_BanksToUnload; // 0x8
+	private static ConcurrentDictionary<uint, AkAddressableBankManager.EventContainer> m_EventsToFireOnBankLoad; // 0x10
+	private static ConcurrentDictionary<string, AkAddressableBankManager.BankHandle> m_BankHandles; // 0x18
+	private static readonly List<AkAddressableBankManager.BankHandle> m_BanksToUnloadHandle; // 0x20
+	public const uint INVALID_SOUND_BANK_ID = 0;
+	private static WwiseAddressableSoundBank initBank; // 0x28
+	private static AkAddressableBankManager instance; // 0x30
+	private Nullable<uint> m_wwiseMajorVersion; // 0x10
+	private Type m_AkEventType; // 0x18
+
+	// Properties
+	public static ConcurrentDictionary<string, AkAddressableBankManager.BankHandle> BankHandles { get; }
+	public static WwiseAddressableSoundBank InitBank { get; }
+	public static AkAddressableBankManager Instance { get; set; }
+	public uint WwiseMajorVersion { get; }
+	public string WriteableMediaDirectory { get; }
+	private bool InitBankLoaded { get; }
+	private Type EventType { get; }
+
+	// Methods
+
+	// RVA: 0x7B3ED0 Offset: 0x7B24D0 VA: 0x1807B3ED0
+	public static ConcurrentDictionary<string, WwiseAddressableSoundBank> GetValidBanks() { }
+
+	// RVA: 0x7B62F0 Offset: 0x7B48F0 VA: 0x1807B62F0
+	public static ConcurrentDictionary<string, AkAddressableBankManager.BankHandle> get_BankHandles() { }
+
+	// RVA: 0x7B64B0 Offset: 0x7B4AB0 VA: 0x1807B64B0
+	public static WwiseAddressableSoundBank get_InitBank() { }
+
+	// RVA: 0x7B65B0 Offset: 0x7B4BB0 VA: 0x1807B65B0
+	public static AkAddressableBankManager get_Instance() { }
+
+	// RVA: 0x7B67E0 Offset: 0x7B4DE0 VA: 0x1807B67E0
+	private static void set_Instance(AkAddressableBankManager value) { }
+
+	// RVA: 0x7B6730 Offset: 0x7B4D30 VA: 0x1807B6730
+	public uint get_WwiseMajorVersion() { }
+
+	// RVA: 0x7B66A0 Offset: 0x7B4CA0 VA: 0x1807B66A0
+	public string get_WriteableMediaDirectory() { }
+
+	// RVA: 0x7B3700 Offset: 0x7B1D00 VA: 0x1807B3700
+	private static WwiseAddressableSoundBank FindInitBank() { }
+
+	// RVA: 0x7B6400 Offset: 0x7B4A00 VA: 0x1807B6400
+	private bool get_InitBankLoaded() { }
+
+	// RVA: 0x7B5AF0 Offset: 0x7B40F0 VA: 0x1807B5AF0
+	public void UnloadAllBanks(bool clearBankDictionary = True) { }
+
+	// RVA: 0x7B50A0 Offset: 0x7B36A0 VA: 0x1807B50A0
+	public void ReloadAllBanks() { }
+
+	// RVA: 0x7B53A0 Offset: 0x7B39A0 VA: 0x1807B53A0
+	public void SetLanguageAndReloadLocalizedBanks(string language, bool parseBanks = True) { }
+
+	// RVA: 0x7B46B0 Offset: 0x7B2CB0 VA: 0x1807B46B0
+	public void LoadInitBank(bool loadAsync = True) { }
+
+	// RVA: 0x7B5F90 Offset: 0x7B4590 VA: 0x1807B5F90
+	public void UnloadInitBank() { }
+
+	// RVA: 0x7B3E10 Offset: 0x7B2410 VA: 0x1807B3E10
+	public static string GetBankHandleName(WwiseAddressableSoundBank bank) { }
+
+	[AsyncStateMachine(typeof(AkAddressableBankManager.<LoadBank>d__32))]
+	// RVA: 0x7B4570 Offset: 0x7B2B70 VA: 0x1807B4570
+	public Task LoadBank(WwiseAddressableSoundBank bank, bool decodeBank = False, bool saveDecodedBank = False, bool addToBankDictionary = True, bool loadAsync = True) { }
+
+	[AsyncStateMachine(typeof(AkAddressableBankManager.<LoadBankAsync>d__33))]
+	// RVA: 0x7B4430 Offset: 0x7B2A30 VA: 0x1807B4430
+	public Task LoadBankAsync(WwiseAddressableSoundBank bank, AssetReferenceWwiseBankData bankData, bool loadAsync) { }
+
+	// RVA: 0x7B3370 Offset: 0x7B1970 VA: 0x1807B3370
+	public void DoUnloadBank() { }
+
+	// RVA: 0x7B5D60 Offset: 0x7B4360 VA: 0x1807B5D60
+	public void UnloadBank(WwiseAddressableSoundBank bank, bool ignoreRefCount = True, bool removeFromBankDictionary = True) { }
+
+	// RVA: 0x7B4790 Offset: 0x7B2D90 VA: 0x1807B4790
+	public bool LoadedBankContainsEvent(string eventName, uint eventId, object eventObject, string methodName, Type[] methodArgTypes, object[] methodArgs) { }
+
+	// RVA: 0x7B6340 Offset: 0x7B4940 VA: 0x1807B6340
+	private Type get_EventType() { }
+
+	// RVA: 0x7B4BA0 Offset: 0x7B31A0 VA: 0x1807B4BA0
+	public void OnAutoBankLoaded(WwiseAddressableSoundBank bank) { }
+
+	// RVA: 0x7B3900 Offset: 0x7B1F00 VA: 0x1807B3900
+	private void FireEventOnBankLoad(WwiseAddressableSoundBank bank, bool skipAutoBank) { }
+
+	// RVA: 0x7B4C80 Offset: 0x7B3280 VA: 0x1807B4C80
+	private void OnBankLoaded(WwiseAddressableSoundBank bank) { }
+
+	// RVA: 0x7B3670 Offset: 0x7B1C70 VA: 0x1807B3670 Slot: 1
+	protected override void Finalize() { }
+
+	// RVA: 0x7AA710 Offset: 0x7A8D10 VA: 0x1807AA710
+	public void .ctor() { }
+
+	// RVA: 0x7B60E0 Offset: 0x7B46E0 VA: 0x1807B60E0
+	private static void .cctor() { }
+
+	[CompilerGenerated]
+	// RVA: 0x7B5940 Offset: 0x7B3F40 VA: 0x1807B5940
+	private void <LoadBankAsync>b__33_0(WwiseStreamingMediaAsset streamingMedia) { }
+}
+
+internal struct MarkPositionAdjustment // TypeDefIndex: 36416
+{
+	// Fields
+	[SerializeField]
+	[NativeName("xCoordinate")]
+	private float m_XPositionAdjustment; // 0x0
+	[SerializeField]
+	[NativeName("yCoordinate")]
+	private float m_YPositionAdjustment; // 0x4
+
+	// Properties
+	public float xPositionAdjustment { get; set; }
+	public float yPositionAdjustment { get; set; }
+
+	// Methods
+
+	// RVA: 0x6247AB0 Offset: 0x62460B0 VA: 0x186247AB0
+	public float get_xPositionAdjustment() { }
+
+	// RVA: 0x107EF50 Offset: 0x107D550 VA: 0x18107EF50
+	public void set_xPositionAdjustment(float value) { }
+
+	// RVA: 0x62168A0 Offset: 0x6214EA0 VA: 0x1862168A0
+	public float get_yPositionAdjustment() { }
+
+	// RVA: 0x9AF460 Offset: 0x9ADA60 VA: 0x1809AF460
+	public void set_yPositionAdjustment(float value) { }
+}
+
+public class LoadedContentScope : ILoadedContentScope // TypeDefIndex: 36459
+{
+	// Fields
+	[CompilerGenerated]
+	private readonly ILoadedContent[] <Content>k__BackingField; // 0x10
+
+	// Properties
+	public ILoadedContent[] Content { get; }
+
+	// Methods
+
+	[CompilerGenerated]
+	// RVA: 0x7EC6B0 Offset: 0x7EACB0 VA: 0x1807EC6B0 Slot: 4
+	public ILoadedContent[] get_Content() { }
+
+	// RVA: 0x7AA8B0 Offset: 0x7A8EB0 VA: 0x1807AA8B0
+	public void .ctor(ILoadedContent[] content) { }
+}
+
+public sealed class AudioClip.PCMSetPositionCallback : MulticastDelegate // TypeDefIndex: 36479
+{
+	// Methods
+
+	// RVA: 0xEE5680 Offset: 0xEE3C80 VA: 0x180EE5680
+	public void .ctor(object object, IntPtr method) { }
+
+	// RVA: 0x7AB070 Offset: 0x7A9670 VA: 0x1807AB070 Slot: 13
+	public virtual void Invoke(int position) { }
+}
+
+public struct ConstraintEntityData // TypeDefIndex: 36595
+{
+	// Fields
+	public float3 Position; // 0x0
+	public quaternion Orientation; // 0xC
+	public bool PositionChanged; // 0x1C
+	public bool OrientationChanged; // 0x1D
+}
+
+public struct AimConstraintData // TypeDefIndex: 36601
+{
+	// Fields
+	[ReadOnly]
+	public float3x3 InitRotationMatrix; // 0x0
+	[ReadOnly]
+	public int UpReferenceEntityId; // 0x24
+	[ReadOnly]
+	public float3 UpReferenceLocalVector; // 0x28
+	[ReadOnly]
+	public int ConstraintEntityId; // 0x34
+	[ReadOnly]
+	public int TargetEntityId; // 0x38
+	[ReadOnly]
+	public quaternion RotationOffset; // 0x3C
+}
+
+public struct PositionConstraintData // TypeDefIndex: 36603
+{
+	// Fields
+	[ReadOnly]
+	public int ConstraintEntityId; // 0x0
+	[ReadOnly]
+	public int TargetEntityId; // 0x4
+	[ReadOnly]
+	public float3 PositionOffset; // 0x8
+}
+
+public class AimConstraintComponent : ConstraintComponent // TypeDefIndex: 36604
+{
+	// Fields
+	[Tooltip("ÐžÑÑŒ Z Ð² Ð»Ð¾ÐºÐ°Ð»ÑŒÐ½Ð¾Ð¼ Ð¿Ñ€Ð¾ÑÑ‚Ñ€Ð°Ð½ÑÑ‚Ð²Ðµ Ð¾Ð±ÑŠÐµÐºÑ‚Ð° Ðº ÐºÐ¾Ñ‚Ð¾Ñ€Ð¾Ð¼Ñƒ Ð¿Ñ€Ð¸ÐºÑ€ÐµÐ¿Ð»ÐµÐ½ constraint.")]
+	public Vector3 AimLocalVector; // 0x20
+	[Tooltip("ÐžÑÑŒ Y Ð² Ð»Ð¾ÐºÐ°Ð»ÑŒÐ½Ð¾Ð¼ Ð¿Ñ€Ð¾ÑÑ‚Ñ€Ð°Ð½ÑÑ‚Ð²Ðµ Ð¾Ð±ÑŠÐµÐºÑ‚Ð° Ðº ÐºÐ¾Ñ‚Ð¾Ñ€Ð¾Ð¼Ñƒ Ð¿Ñ€Ð¸ÐºÑ€ÐµÐ¿Ð»ÐµÐ½ constraint.")]
+	public Vector3 UpLocalVector; // 0x2C
+	[Space]
+	[Tooltip("Ð¡ÑÑ‹Ð»ÐºÐ° Ð½Ð° transform Ð¾Ð±ÑŠÐµÐºÑ‚Ð° Ð½Ð° Ð¾ÑÐ½Ð¾Ð²Ðµ ÐºÐ¾Ñ‚Ð¾Ñ€Ð¾Ð³Ð¾ Ð¾Ð¿Ñ€ÐµÐ´ÐµÐ»ÑÐµÑ‚ÑÑ Ð½Ð°Ð¿Ñ€Ð°Ð²Ð»ÐµÐ½Ð¸Ðµ Ð²Ð²ÐµÑ€Ñ… Ð´Ð»Ñ Ñ‚ÐµÐºÑƒÑ‰ÐµÐ³Ð¾ constraint.")]
+	public Transform UpReferenceObject; // 0x38
+	[Tooltip("ÐžÑÑŒ Y Ð² Ð»Ð¾ÐºÐ°Ð»ÑŒÐ½Ð¾Ð¼ Ð¿Ñ€Ð¾ÑÑ‚Ñ€Ð°Ð½ÑÑ‚Ð²Ðµ Ð¾Ð±ÑŠÐµÐºÑ‚Ð° Ð½Ð° Ð¾ÑÐ½Ð¾Ð²Ðµ ÐºÐ¾Ñ‚Ð¾Ñ€Ð¾Ð³Ð¾ Ð¾Ð¿Ñ€ÐµÐ´ÐµÐ»ÑÐµÑ‚ÑÑ Ð½Ð°Ð¿Ñ€Ð°Ð²Ð»ÐµÐ½Ð¸Ðµ Ð²Ð²ÐµÑ€Ñ… Ð´Ð»Ñ Ñ‚ÐµÐºÑƒÑ‰ÐµÐ³Ð¾ constraint.")]
+	public Vector3 UpReferenceLocalVector; // 0x40
+	[Space]
+	[Tooltip("Ð¡ÑÑ‹Ð»ÐºÐ° Ð½Ð° transform Ð¾Ð±ÑŠÐµÐºÑ‚Ð° ÐºÐ¾Ñ‚Ð¾Ñ€Ð¾Ð¼Ñƒ Ð¿Ñ€Ð¸Ð½Ð°Ð´Ð»ÐµÐ¶Ð¸Ñ‚ constraint.")]
+	public Transform ConstraintObject; // 0x50
+	[Tooltip("Ð¡ÑÑ‹Ð»ÐºÐ° Ð½Ð° transform Ð¾Ð±ÑŠÐµÐºÑ‚Ð° Ð² ÐºÐ¾Ñ‚Ð¾Ñ€Ñ‹Ð¹ constraint Ð±ÑƒÐ´ÐµÑ‚ Ñ†ÐµÐ»Ð¸Ñ‚ÑŒÑÑ.")]
+	public Transform TargetObject; // 0x58
+	[Space]
+	[Tooltip("Ð”Ð¾Ð¿Ð¾Ð»Ð½Ð¸Ñ‚ÐµÐ»ÑŒÐ½Ñ‹Ð¹ Ð¿Ð¾Ð²Ð¾Ñ€Ð¾Ñ‚ Ð² Ð»Ð¾ÐºÐ°Ð»ÑŒÐ½Ð¾Ð¼ Ð¿Ñ€Ð¾ÑÑ‚Ñ€Ð°Ð½ÑÑ‚Ð²Ðµ, ÐºÐ¾Ñ‚Ð¾Ñ€Ñ‹Ð¹ Ð±ÑƒÐ´ÐµÑ‚ Ð¿Ñ€Ð¸Ð¼ÐµÐ½ÐµÐ½ Ð² ÐºÐ¾Ð½Ñ†Ðµ Ð²Ñ‹Ñ‡Ð¸ÑÐ»ÐµÐ½Ð¸Ñ constraint.")]
+	public Quaternion RotationOffset; // 0x60
+
+	// Methods
+
+	// RVA: 0xF13270 Offset: 0xF11870 VA: 0x180F13270 Slot: 4
+	protected override void OnValidate() { }
+
+	// RVA: 0xF13480 Offset: 0xF11A80 VA: 0x180F13480
+	public void .ctor() { }
+}
+
+public class PositionConstraintComponent : ConstraintComponent // TypeDefIndex: 36608
+{
+	// Fields
+	[Space]
+	[Tooltip("Ð¡ÑÑ‹Ð»ÐºÐ° Ð½Ð° transform Ð¾Ð±ÑŠÐµÐºÑ‚Ð° ÐºÐ¾Ñ‚Ð¾Ñ€Ð¾Ð¼Ñƒ Ð¿Ñ€Ð¸Ð½Ð°Ð´Ð»ÐµÐ¶Ð¸Ñ‚ constraint.")]
+	public Transform ConstraintObject; // 0x20
+	[Tooltip("Ð¡ÑÑ‹Ð»ÐºÐ° Ð½Ð° transform Ð¾Ð±ÑŠÐµÐºÑ‚Ð° Ðº ÐºÐ¾Ñ‚Ð¾Ñ€Ð¾Ð¼Ñƒ constraint Ð±ÑƒÐ´ÐµÑ‚ ÑÑ‚Ñ€ÐµÐ¼Ð¸Ñ‚ÑŒÑÑ.")]
+	public Transform TargetObject; // 0x28
+	[Space]
+	[Tooltip("Ð”Ð¾Ð¿Ð¾Ð»Ð½Ð¸Ñ‚ÐµÐ»ÑŒÐ½Ð¾Ðµ ÑÐ¼ÐµÑ‰ÐµÐ½Ð¸Ðµ Ð² Ð»Ð¾ÐºÐ°Ð»ÑŒÐ½Ð¾Ð¼ Ð¿Ñ€Ð¾ÑÑ‚Ñ€Ð°Ð½ÑÑ‚Ð²Ðµ, ÐºÐ¾Ñ‚Ð¾Ñ€Ð¾Ðµ Ð±ÑƒÐ´ÐµÑ‚ Ð¿Ñ€Ð¸Ð¼ÐµÐ½ÐµÐ½Ð¾ Ð² ÐºÐ¾Ð½Ñ†Ðµ Ð²Ñ‹Ñ‡Ð¸ÑÐ»ÐµÐ½Ð¸Ñ constraint.")]
+	public Vector3 PositionOffset; // 0x30
+
+	// Methods
+
+	// RVA: 0xF196D0 Offset: 0xF17CD0 VA: 0x180F196D0 Slot: 4
+	protected override void OnValidate() { }
+
+	// RVA: 0xF198C0 Offset: 0xF17EC0 VA: 0x180F198C0
+	public void .ctor() { }
+}
+
+public class NativeScopeObserver : ScopeObserver // TypeDefIndex: 36633
+{
+	// Methods
+
+	// RVA: 0x50FD070 Offset: 0x50FB670 VA: 0x1850FD070
+	public void .ctor(SentryOptions options) { }
+
+	// RVA: 0x50FBF40 Offset: 0x50FA540 VA: 0x1850FBF40 Slot: 12
+	public override void AddBreadcrumbImpl(Breadcrumb breadcrumb) { }
+
+	// RVA: 0x50FC890 Offset: 0x50FAE90 VA: 0x1850FC890 Slot: 13
+	public override void SetExtraImpl(string key, string value) { }
+
+	// RVA: 0x50FCA00 Offset: 0x50FB000 VA: 0x1850FCA00 Slot: 14
+	public override void SetTagImpl(string key, string value) { }
+
+	// RVA: 0x50FCF10 Offset: 0x50FB510 VA: 0x1850FCF10 Slot: 15
+	public override void UnsetTagImpl(string key) { }
+
+	// RVA: 0x50FCC20 Offset: 0x50FB220 VA: 0x1850FCC20 Slot: 16
+	public override void SetUserImpl(SentryUser user) { }
+
+	// RVA: 0x50FCFD0 Offset: 0x50FB5D0 VA: 0x1850FCFD0 Slot: 17
+	public override void UnsetUserImpl() { }
+
+	// RVA: 0x50FCAE0 Offset: 0x50FB0E0 VA: 0x1850FCAE0 Slot: 18
+	public override void SetTraceImpl(SentryId traceId, SpanId spanId) { }
+
+	// RVA: 0x50FC6D0 Offset: 0x50FACD0 VA: 0x1850FC6D0 Slot: 19
+	public override void AddFileAttachmentImpl(string filePath, string fileName, string contentType) { }
+
+	// RVA: 0x50FC5D0 Offset: 0x50FABD0 VA: 0x1850FC5D0 Slot: 20
+	public override void AddByteAttachmentImpl(byte[] data, string fileName, string contentType) { }
+
+	// RVA: 0x50FC790 Offset: 0x50FAD90 VA: 0x1850FC790 Slot: 21
+	public override void ClearAttachmentsImpl() { }
+
+	// RVA: 0x50FC830 Offset: 0x50FAE30 VA: 0x1850FC830
+	private static string GetTimestamp(DateTimeOffset timestamp) { }
+}
+
+internal static class SpeedTreeWindManager // TypeDefIndex: 36662
+{
+	// Methods
+
+	// RVA: 0x63C2DD0 Offset: 0x63C13D0 VA: 0x1863C2DD0
+	public static void UpdateWindAndWriteBufferWindParams(ReadOnlySpan<int> renderersID, SpeedTreeWindParamsBufferIterator windParams, bool history) { }
+
+	// RVA: 0x63C2D70 Offset: 0x63C1370 VA: 0x1863C2D70
+	private static void UpdateWindAndWriteBufferWindParams_Injected(ref ManagedSpanWrapper renderersID, in SpeedTreeWindParamsBufferIterator windParams, bool history) { }
+}
+
+public class WorldAOCamera : MonoBehaviour // TypeDefIndex: 36700
+{
+	// Methods
+
+	// RVA: 0x7B78C0 Offset: 0x7B5EC0 VA: 0x1807B78C0
+	public void .ctor() { }
+}
+
+public class DropMenuFocusController : IController // TypeDefIndex: 36741
+{
+	// Fields
+	private readonly DropMenuModel _model; // 0x10
+	private readonly VisualElement _targetView; // 0x18
+	private readonly VisualElement _dropMenuView; // 0x20
+	private bool _isTargetFocused; // 0x28
+	private bool _isDropMenuFocused; // 0x29
+
+	// Methods
+
+	// RVA: 0x92AFE0 Offset: 0x9295E0 VA: 0x18092AFE0
+	public void .ctor(DropMenuModel model, VisualElement targetView, VisualElement dropMenuView) { }
+
+	// RVA: 0xDCBB10 Offset: 0xDCA110 VA: 0x180DCBB10 Slot: 4
+	public void Deactivate() { }
+
+	// RVA: 0xDCB8F0 Offset: 0xDC9EF0 VA: 0x180DCB8F0 Slot: 5
+	public void Activate() { }
+
+	// RVA: 0xDCBEF0 Offset: 0xDCA4F0 VA: 0x180DCBEF0
+	private void OnTargetFocusOut(FocusOutEvent blurEvent) { }
+
+	// RVA: 0xDCBE80 Offset: 0xDCA480 VA: 0x180DCBE80
+	private void OnTargetFocusIn(FocusInEvent evt) { }
+
+	// RVA: 0xDCBDA0 Offset: 0xDCA3A0 VA: 0x180DCBDA0
+	private void OnDropMenuFocusOut(FocusOutEvent blurEvent) { }
+
+	// RVA: 0xDCBCC0 Offset: 0xDCA2C0 VA: 0x180DCBCC0
+	private void OnDetachEvent(DetachFromPanelEvent evt) { }
+
+	// RVA: 0xDCBD30 Offset: 0xDCA330 VA: 0x180DCBD30
+	private void OnDropMenuFocusIn(FocusInEvent evt) { }
+
+	// RVA: 0xDCBFD0 Offset: 0xDCA5D0 VA: 0x180DCBFD0
+	private void UpdateFocus() { }
+}
+
+public class DropMenuItemController : IController // TypeDefIndex: 36742
+{
+	// Fields
+	private readonly string _value; // 0x10
+	private readonly DropMenuModel _model; // 0x18
+	private readonly VisualElement _container; // 0x20
+	private readonly DropItemView _view; // 0x28
+
+	// Methods
+
+	// RVA: 0xDCC730 Offset: 0xDCAD30 VA: 0x180DCC730
+	public void .ctor(string value, DropMenuModel model, VisualElement container) { }
+
+	// RVA: 0xDCC370 Offset: 0xDCA970 VA: 0x180DCC370 Slot: 4
+	public void Deactivate() { }
+
+	// RVA: 0xDCC040 Offset: 0xDCA640 VA: 0x180DCC040 Slot: 5
+	public void Activate() { }
+
+	// RVA: 0xDCC690 Offset: 0xDCAC90 VA: 0x180DCC690
+	private void OnViewClicked(MouseDownEvent evt) { }
+
+	// RVA: 0xDCC4F0 Offset: 0xDCAAF0 VA: 0x180DCC4F0
+	private void OnFilterChanged(string oldvalue, string newvalue) { }
+
+	// RVA: 0xDCC5D0 Offset: 0xDCABD0 VA: 0x180DCC5D0
+	private void OnSelectedChanged(string oldvalue, string newvalue) { }
+}
+
+public class DropMenuItemsController : IController // TypeDefIndex: 36743
+{
+	// Fields
+	private readonly DropMenuModel _model; // 0x10
+	private readonly VisualElement _container; // 0x18
+	private readonly Dictionary<string, IController> _controllers; // 0x20
+
+	// Methods
+
+	// RVA: 0xDCD270 Offset: 0xDCB870 VA: 0x180DCD270
+	public void .ctor(DropMenuModel model, VisualElement container) { }
+
+	// RVA: 0xDCCD30 Offset: 0xDCB330 VA: 0x180DCCD30 Slot: 4
+	public void Deactivate() { }
+
+	// RVA: 0xDCC930 Offset: 0xDCAF30 VA: 0x180DCC930 Slot: 5
+	public void Activate() { }
+
+	// RVA: 0xDCCFE0 Offset: 0xDCB5E0 VA: 0x180DCCFE0
+	private void OnCleared() { }
+
+	// RVA: 0xDCCF10 Offset: 0xDCB510 VA: 0x180DCCF10
+	private void OnAdded(string value) { }
+
+	// RVA: 0xDCD1E0 Offset: 0xDCB7E0 VA: 0x180DCD1E0
+	private void OnRemoved(string value) { }
+}
+
+public class DropMenuMenuItemsByFilterModelController : IController // TypeDefIndex: 36744
+{
+	// Fields
+	private readonly DropMenuModel _model; // 0x10
+
+	// Methods
+
+	// RVA: 0x7AA8B0 Offset: 0x7A8EB0 VA: 0x1807AA8B0
+	public void .ctor(DropMenuModel model) { }
+
+	// RVA: 0xDCD570 Offset: 0xDCBB70 VA: 0x180DCD570 Slot: 4
+	public void Deactivate() { }
+
+	// RVA: 0xDCD330 Offset: 0xDCB930 VA: 0x180DCD330 Slot: 5
+	public void Activate() { }
+
+	// RVA: 0xDCD7B0 Offset: 0xDCBDB0 VA: 0x180DCD7B0
+	private void OnChanged(string value) { }
+
+	// RVA: -1 Offset: -1
+	private void OnChanged<T>(T oldvalue, T newvalue) { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0xDCD7B0 Offset: 0xDCBDB0 VA: 0x180DCD7B0
+	|-DropMenuMenuItemsByFilterModelController.OnChanged<object>
+	|-DropMenuMenuItemsByFilterModelController.OnChanged<__Il2CppFullySharedGenericType>
+	*/
+
+	// RVA: 0xDCD7C0 Offset: 0xDCBDC0 VA: 0x180DCD7C0
+	private void UpdateList() { }
+}
+
+public class DropMenuPositionController : IController // TypeDefIndex: 36745
+{
+	// Fields
+	private readonly VisualElement _target; // 0x10
+	private readonly DropMenuView _view; // 0x18
+
+	// Methods
+
+	// RVA: 0x7AA940 Offset: 0x7A8F40 VA: 0x1807AA940
+	public void .ctor(VisualElement target, DropMenuView view) { }
+
+	// RVA: 0xDCE540 Offset: 0xDCCB40 VA: 0x180DCE540 Slot: 4
+	public void Deactivate() { }
+
+	// RVA: 0xDCE380 Offset: 0xDCC980 VA: 0x180DCE380 Slot: 5
+	public void Activate() { }
+
+	// RVA: 0xDCE5F0 Offset: 0xDCCBF0 VA: 0x180DCE5F0
+	private void OnGeometryChanged(GeometryChangedEvent evt) { }
+
+	// RVA: 0xDCE4B0 Offset: 0xDCCAB0 VA: 0x180DCE4B0
+	private void AddToRoot() { }
+
+	// RVA: 0xDCE600 Offset: 0xDCCC00 VA: 0x180DCE600
+	private void UpdatePosition() { }
+}
+
+public class DropMenuSelectedItemModelController : IController // TypeDefIndex: 36746
+{
+	// Fields
+	private readonly DropMenuModel _model; // 0x10
+	private readonly VisualElement _targetView; // 0x18
+	private readonly VisualElement _textInput; // 0x20
+	private readonly DropMenuView _dropMenuView; // 0x28
+
+	// Methods
+
+	// RVA: 0x948E10 Offset: 0x947410 VA: 0x180948E10
+	public void .ctor(DropMenuModel model, VisualElement targetView, VisualElement textInput, DropMenuView dropMenuView) { }
+
+	// RVA: 0xDCEE10 Offset: 0xDCD410 VA: 0x180DCEE10 Slot: 4
+	public void Deactivate() { }
+
+	// RVA: 0xDCEC70 Offset: 0xDCD270 VA: 0x180DCEC70 Slot: 5
+	public void Activate() { }
+
+	// RVA: 0xDCEF70 Offset: 0xDCD570 VA: 0x180DCEF70
+	private void OnFilterChanged(string oldvalue, string newvalue) { }
+
+	// RVA: 0xDCEFD0 Offset: 0xDCD5D0 VA: 0x180DCEFD0
+	private void OnKeyDown(KeyDownEvent evt) { }
+}
+
+public class DropMenuTextFieldFilterModelController : IController // TypeDefIndex: 36747
+{
+	// Fields
+	private readonly BaseField<string> _view; // 0x10
+	private readonly Property<string> _model; // 0x18
+
+	// Methods
+
+	// RVA: 0x7AA860 Offset: 0x7A8E60 VA: 0x1807AA860
+	public void .ctor(Property<string> model, TextInputBaseField<string> view) { }
+
+	// RVA: 0xDCF430 Offset: 0xDCDA30 VA: 0x180DCF430 Slot: 4
+	public void Deactivate() { }
+
+	// RVA: 0xDCF2D0 Offset: 0xDCD8D0 VA: 0x180DCF2D0 Slot: 5
+	public void Activate() { }
+
+	// RVA: 0xDCF530 Offset: 0xDCDB30 VA: 0x180DCF530
+	private void OnFieldChanged(ChangeEvent<string> evt) { }
+
+	// RVA: 0xDCF5A0 Offset: 0xDCDBA0 VA: 0x180DCF5A0
+	private void OnValueChanged(string oldValue, string newValue) { }
+}
+
+public class DropMenuModel // TypeDefIndex: 36748
+{
+	// Fields
+	public ReactiveList<string> MenuItems; // 0x10
+	public Property<string> Filter; // 0x18
+	public Property<string> SelectedItem; // 0x20
+	public ReactiveList<string> FilteredMenuItems; // 0x28
+	public Property<bool> IsFocused; // 0x30
+	public Trigger CloseDropMenuTrigger; // 0x38
+
+	// Methods
+
+	// RVA: 0xDCE1B0 Offset: 0xDCC7B0 VA: 0x180DCE1B0
+	public void .ctor() { }
+}
+
+public class CameraPlanes // TypeDefIndex: 36757
+{
+	// Fields
+	private readonly Plane[] _planesCache; // 0x10
+	[CompilerGenerated]
+	private readonly NativeArray<Plane> <Planes>k__BackingField; // 0x18
+
+	// Properties
+	public NativeArray<Plane> Planes { get; }
+
+	// Methods
+
+	[CompilerGenerated]
+	// RVA: 0x8DB090 Offset: 0x8D9690 VA: 0x1808DB090
+	public NativeArray<Plane> get_Planes() { }
+
+	// RVA: 0x3529570 Offset: 0x3527B70 VA: 0x183529570
+	public void Update(Camera camera) { }
+
+	// RVA: 0x3529500 Offset: 0x3527B00 VA: 0x183529500
+	public void Dispose(JobHandle jobHandle) { }
+
+	// RVA: 0x35294B0 Offset: 0x3527AB0 VA: 0x1835294B0
+	public void Dispose() { }
+
+	// RVA: 0x35295E0 Offset: 0x3527BE0 VA: 0x1835295E0
+	public void .ctor() { }
+}
+
+private sealed class WwiseEventReferencesManager.<SetLanguageAndReloadLocalizedBanks>d__7 : IEnumerator<object>, IEnumerator, IDisposable // TypeDefIndex: 36798
+{
+	// Fields
+	private int <>1__state; // 0x10
+	private object <>2__current; // 0x18
+	public WwiseEventReferencesManager <>4__this; // 0x20
+	public List<string> eventNames; // 0x28
+	public string language; // 0x30
+	private List<WwiseEventReference> <eventReferences>5__2; // 0x38
+	private IEnumerator<WwiseEventReference> <>7__wrap2; // 0x40
+
+	// Properties
+	private object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+	private object System.Collections.IEnumerator.Current { get; }
+
+	// Methods
+
+	[DebuggerHidden]
+	// RVA: 0x7AA990 Offset: 0x7A8F90 VA: 0x1807AA990
+	public void .ctor(int <>1__state) { }
+
+	[DebuggerHidden]
+	// RVA: 0x7E7180 Offset: 0x7E5780 VA: 0x1807E7180 Slot: 5
+	private void System.IDisposable.Dispose() { }
+
+	// RVA: 0x7E6AB0 Offset: 0x7E50B0 VA: 0x1807E6AB0 Slot: 6
+	private bool MoveNext() { }
+
+	// RVA: 0x7E71C0 Offset: 0x7E57C0 VA: 0x1807E71C0
+	private void <>m__Finally1() { }
+
+	[DebuggerHidden]
+	// RVA: 0x7E7130 Offset: 0x7E5730 VA: 0x1807E7130 Slot: 4
+	private object System.Collections.Generic.IEnumerator<System.Object>.get_Current() { }
+
+	[DebuggerHidden]
+	// RVA: 0x7E7140 Offset: 0x7E5740 VA: 0x1807E7140 Slot: 8
+	private void System.Collections.IEnumerator.Reset() { }
+
+	[DebuggerHidden]
+	// RVA: 0x7E7130 Offset: 0x7E5730 VA: 0x1807E7130 Slot: 7
+	private object System.Collections.IEnumerator.get_Current() { }
+}
+
+public class WwiseEventReferencesManager // TypeDefIndex: 36799
+{
+	// Fields
+	private ConcurrentDictionary<string, WwiseEventReference> m_wwiseEventReferences; // 0x10
+	private static WwiseEventReferencesManager instance; // 0x0
+
+	// Properties
+	public static WwiseEventReferencesManager Instance { get; set; }
+
+	// Methods
+
+	// RVA: 0x7E8A90 Offset: 0x7E7090 VA: 0x1807E8A90
+	public static WwiseEventReferencesManager get_Instance() { }
+
+	// RVA: 0x7E8B90 Offset: 0x7E7190 VA: 0x1807E8B90
+	private static void set_Instance(WwiseEventReferencesManager value) { }
+
+	// RVA: 0x7E8860 Offset: 0x7E6E60 VA: 0x1807E8860
+	public void AddReference(WwiseEventReference eventReference) { }
+
+	// RVA: 0x7E88E0 Offset: 0x7E6EE0 VA: 0x1807E88E0
+	public void RemoveReference(WwiseEventReference eventReference) { }
+
+	[IteratorStateMachine(typeof(WwiseEventReferencesManager.<SetLanguageAndReloadLocalizedBanks>d__7))]
+	// RVA: 0x7E8960 Offset: 0x7E6F60 VA: 0x1807E8960
+	public IEnumerator SetLanguageAndReloadLocalizedBanks(string language, List<string> eventNames) { }
+
+	// RVA: 0x7E8A10 Offset: 0x7E7010 VA: 0x1807E8A10
+	public void .ctor() { }
+}
+
+internal class CameraRaycastHelper // TypeDefIndex: 36812
+{
+	// Methods
+
+	[FreeFunction("CameraScripting::RaycastTry")]
+	// RVA: 0x6387D70 Offset: 0x6386370 VA: 0x186387D70
+	internal static GameObject RaycastTry(Camera cam, Ray ray, float distance, int layerMask) { }
+
+	[FreeFunction("CameraScripting::RaycastTry2D")]
+	// RVA: 0x6387C40 Offset: 0x6386240 VA: 0x186387C40
+	internal static GameObject RaycastTry2D(Camera cam, Ray ray, float distance, int layerMask) { }
+
+	// RVA: 0x6387D00 Offset: 0x6386300 VA: 0x186387D00
+	private static IntPtr RaycastTry_Injected(IntPtr cam, in Ray ray, float distance, int layerMask) { }
+
+	// RVA: 0x6387BD0 Offset: 0x63861D0 VA: 0x186387BD0
+	private static IntPtr RaycastTry2D_Injected(IntPtr cam, in Ray ray, float distance, int layerMask) { }
+}
+
+public struct AccessibilityManager.NotificationContext // TypeDefIndex: 36873
+{
+	// Fields
+	[CompilerGenerated]
+	[DebuggerBrowsable(0)]
+	private AccessibilityNode <focusedNode>k__BackingField; // 0x0
+	[DebuggerBrowsable(0)]
+	[CompilerGenerated]
+	private float <fontScale>k__BackingField; // 0x8
+	[DebuggerBrowsable(0)]
+	[CompilerGenerated]
+	private bool <isBoldTextEnabled>k__BackingField; // 0xC
+	[DebuggerBrowsable(0)]
+	[CompilerGenerated]
+	private bool <isClosedCaptioningEnabled>k__BackingField; // 0xD
+	[CompilerGenerated]
+	[DebuggerBrowsable(0)]
+	private bool <isScreenReaderEnabled>k__BackingField; // 0xE
+	[DebuggerBrowsable(0)]
+	[CompilerGenerated]
+	private AccessibilityManager.Notification <notification>k__BackingField; // 0xF
+
+	// Properties
+	public AccessibilityNode focusedNode { get; set; }
+	public float fontScale { get; set; }
+	public bool isBoldTextEnabled { get; set; }
+	public bool isClosedCaptioningEnabled { get; set; }
+	public bool isScreenReaderEnabled { get; set; }
+	public AccessibilityManager.Notification notification { get; set; }
+
+	// Methods
+
+	[IsReadOnly]
+	[CompilerGenerated]
+	// RVA: 0x8E2B50 Offset: 0x8E1150 VA: 0x1808E2B50
+	public AccessibilityNode get_focusedNode() { }
+
+	[CompilerGenerated]
+	// RVA: 0x9E0780 Offset: 0x9DED80 VA: 0x1809E0780
+	public void set_focusedNode(AccessibilityNode value) { }
+
+	[IsReadOnly]
+	[CompilerGenerated]
+	// RVA: 0x900D80 Offset: 0x8FF380 VA: 0x180900D80
+	public float get_fontScale() { }
+
+	[CompilerGenerated]
+	// RVA: 0xAB08F0 Offset: 0xAAEEF0 VA: 0x180AB08F0
+	public void set_fontScale(float value) { }
+
+	[CompilerGenerated]
+	[IsReadOnly]
+	// RVA: 0x1026850 Offset: 0x1024E50 VA: 0x181026850
+	public bool get_isBoldTextEnabled() { }
+
+	[CompilerGenerated]
+	// RVA: 0x1026860 Offset: 0x1024E60 VA: 0x181026860
+	public void set_isBoldTextEnabled(bool value) { }
+
+	[CompilerGenerated]
+	[IsReadOnly]
+	// RVA: 0x576F880 Offset: 0x576DE80 VA: 0x18576F880
+	public bool get_isClosedCaptioningEnabled() { }
+
+	[CompilerGenerated]
+	// RVA: 0x576F890 Offset: 0x576DE90 VA: 0x18576F890
+	public void set_isClosedCaptioningEnabled(bool value) { }
+
+	[IsReadOnly]
+	[CompilerGenerated]
+	// RVA: 0x5BBC900 Offset: 0x5BBAF00 VA: 0x185BBC900
+	public bool get_isScreenReaderEnabled() { }
+
+	[CompilerGenerated]
+	// RVA: 0x61E5400 Offset: 0x61E3A00 VA: 0x1861E5400
+	public void set_isScreenReaderEnabled(bool value) { }
+
+	[CompilerGenerated]
+	[IsReadOnly]
+	// RVA: 0x61E53F0 Offset: 0x61E39F0 VA: 0x1861E53F0
+	public AccessibilityManager.Notification get_notification() { }
+
+	[CompilerGenerated]
+	// RVA: 0x61E5410 Offset: 0x61E3A10 VA: 0x1861E5410
+	public void set_notification(AccessibilityManager.Notification value) { }
+}
+
+private class AccessibilityManager.Nested // TypeDefIndex: 36874
+{
+	// Fields
+	internal static readonly AccessibilityManager s_Instance; // 0x0
+
+	// Methods
+
+	// RVA: 0x61E5370 Offset: 0x61E3970 VA: 0x1861E5370
+	private static void .cctor() { }
+}
+
+private sealed class AccessibilityManager.ExclusiveLock : IDisposable // TypeDefIndex: 36875
+{
+	// Fields
+	private bool m_Disposed; // 0x10
+
+	// Methods
+
+	// RVA: 0x61E5300 Offset: 0x61E3900 VA: 0x1861E5300
+	public void .ctor() { }
+
+	// RVA: 0x61E51E0 Offset: 0x61E37E0 VA: 0x1861E51E0 Slot: 1
+	protected override void Finalize() { }
+
+	// RVA: 0x61E5290 Offset: 0x61E3890 VA: 0x1861E5290
+	private void InternalDispose() { }
+
+	// RVA: 0x61E5130 Offset: 0x61E3730 VA: 0x1861E5130 Slot: 4
+	public void Dispose() { }
+}
+
+internal class AccessibilityManager // TypeDefIndex: 36876
+{
+	// Fields
+	[CompilerGenerated]
+	[DebuggerBrowsable(0)]
+	private static Action<bool> screenReaderStatusChanged; // 0x0
+	[CompilerGenerated]
+	[DebuggerBrowsable(0)]
+	private static Action<AccessibilityNode> nodeFocusChanged; // 0x8
+	internal static Queue<AccessibilityManager.NotificationContext> asyncNotificationContexts; // 0x10
+	private bool m_RefreshNodeFramesRequested; // 0x10
+
+	// Properties
+	public static AccessibilityManager instance { get; }
+	public static bool isSupportedPlatform { get; }
+
+	// Methods
+
+	// RVA: 0x7AA710 Offset: 0x7A8D10 VA: 0x1807AA710
+	private void .ctor() { }
+
+	// RVA: 0x61E28F0 Offset: 0x61E0EF0 VA: 0x1861E28F0
+	public static AccessibilityManager get_instance() { }
+
+	[CompilerGenerated]
+	// RVA: 0x61E27E0 Offset: 0x61E0DE0 VA: 0x1861E27E0
+	public static void add_screenReaderStatusChanged(Action<bool> value) { }
+
+	[CompilerGenerated]
+	// RVA: 0x61E2AC0 Offset: 0x61E10C0 VA: 0x1861E2AC0
+	public static void remove_screenReaderStatusChanged(Action<bool> value) { }
+
+	[CompilerGenerated]
+	// RVA: 0x61E26D0 Offset: 0x61E0CD0 VA: 0x1861E26D0
+	public static void add_nodeFocusChanged(Action<AccessibilityNode> value) { }
+
+	[CompilerGenerated]
+	// RVA: 0x61E29B0 Offset: 0x61E0FB0 VA: 0x1861E29B0
+	public static void remove_nodeFocusChanged(Action<AccessibilityNode> value) { }
+
+	// RVA: 0x61E2940 Offset: 0x61E0F40 VA: 0x1861E2940
+	public static bool get_isSupportedPlatform() { }
+
+	// RVA: 0x61E2330 Offset: 0x61E0930 VA: 0x1861E2330
+	internal static bool IsScreenReaderEnabled() { }
+
+	// RVA: 0x61E25D0 Offset: 0x61E0BD0 VA: 0x1861E25D0
+	internal static void SendScreenChangedNotification(int nodeId = -1) { }
+
+	// RVA: 0x61E2590 Offset: 0x61E0B90 VA: 0x1861E2590
+	internal static void SendLayoutChangedNotification(int nodeId = -1) { }
+
+	[ExcludeFromCodeCoverage]
+	[VisibleToOtherModules(new[] { "UnityEditor.AccessibilityModule" })]
+	[RequiredByNativeCode]
+	// RVA: 0x61E1A50 Offset: 0x61E0050 VA: 0x1861E1A50
+	internal static void Internal_Initialize() { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x61E22A0 Offset: 0x61E08A0 VA: 0x1861E22A0
+	internal static void Internal_Update() { }
+
+	// RVA: 0x61E1D90 Offset: 0x61E0390 VA: 0x1861E1D90
+	private void Internal_Update_Impl() { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x61E1A90 Offset: 0x61E0090 VA: 0x1861E1A90
+	internal static void Internal_LateUpdate() { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x61E1690 Offset: 0x61DFC90 VA: 0x1861E1690
+	internal static int[] Internal_GetRootNodeIds() { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x61E1560 Offset: 0x61DFB60 VA: 0x1861E1560
+	internal static bool Internal_GetNode(int nodeId, ref AccessibilityNodeData nodeData) { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x61E1460 Offset: 0x61DFA60 VA: 0x1861E1460
+	internal static int Internal_GetNodeIdAt(float x, float y) { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x61E1100 Offset: 0x61DF700 VA: 0x1861E1100
+	internal static bool Internal_GetFirstOrLastRootNodeId(bool first, out int managedRootId) { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x61E0FE0 Offset: 0x61DF5E0 VA: 0x1861E0FE0
+	internal static bool Internal_GetFirstOrLastChildId(int nodeId, bool first, out int childId) { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x61E1200 Offset: 0x61DF800 VA: 0x1861E1200
+	internal static bool Internal_GetNextOrPreviousSiblingId(int nodeId, bool next, out int siblingId) { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x61E1BF0 Offset: 0x61E01F0 VA: 0x1861E1BF0
+	internal static void Internal_OnScreenReaderStatusChanged(bool enabled) { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x61E1D00 Offset: 0x61E0300 VA: 0x1861E1D00
+	internal static void Internal_OnWindowGeometryChanged() { }
+
+	// RVA: 0x61E24E0 Offset: 0x61E0AE0 VA: 0x1861E24E0
+	internal static void QueueNotification(AccessibilityManager.NotificationContext notification) { }
+
+	// RVA: 0x61E2390 Offset: 0x61E0990 VA: 0x1861E2390
+	internal void QueueNotification_Impl(AccessibilityManager.NotificationContext notification) { }
+
+	// RVA: 0x61E0F40 Offset: 0x61DF540 VA: 0x1861E0F40
+	internal static IDisposable GetExclusiveLock() { }
+
+	[ThreadSafe]
+	// RVA: 0x61E2360 Offset: 0x61E0960 VA: 0x1861E2360
+	private static void Lock() { }
+
+	[ThreadSafe]
+	// RVA: 0x61E2610 Offset: 0x61E0C10 VA: 0x1861E2610
+	private static void Unlock() { }
+
+	// RVA: 0x61E2640 Offset: 0x61E0C40 VA: 0x1861E2640
+	private static void .cctor() { }
+
+	[CompilerGenerated]
+	// RVA: -1 Offset: -1
+	internal static int <Internal_GetNextOrPreviousSiblingId>g__IndexOf|30_0<T>(T elementToFind, IReadOnlyList<T> list) { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0x13287D0 Offset: 0x1326DD0 VA: 0x1813287D0
+	|-AccessibilityManager.<Internal_GetNextOrPreviousSiblingId>g__IndexOf|30_0<object>
+	|
+	|-RVA: 0x1328510 Offset: 0x1326B10 VA: 0x181328510
+	|-AccessibilityManager.<Internal_GetNextOrPreviousSiblingId>g__IndexOf|30_0<__Il2CppFullySharedGenericType>
+	*/
+}
+
+internal static class AccessibilityNodeManager // TypeDefIndex: 36882
+{
+	// Methods
+
+	// RVA: 0x61E2EF0 Offset: 0x61E14F0 VA: 0x1861E2EF0
+	internal static bool CreateNativeNodeWithData(AccessibilityNodeData nodeData) { }
+
+	// RVA: 0x61E2F30 Offset: 0x61E1530 VA: 0x1861E2F30
+	internal static void DestroyNativeNode(int nodeId) { }
+
+	// RVA: 0x61E3360 Offset: 0x61E1960 VA: 0x1861E3360
+	internal static void SetFrame(int nodeId, Rect frame) { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x61E3040 Offset: 0x61E1640 VA: 0x1861E3040
+	internal static void Internal_InvokeFocusChanged(int nodeId, bool isNodeFocused) { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x61E3230 Offset: 0x61E1830 VA: 0x1861E3230
+	internal static bool Internal_InvokeNodeInvoked(int nodeId) { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x61E31D0 Offset: 0x61E17D0 VA: 0x1861E31D0
+	internal static bool Internal_InvokeIncremented(int nodeId) { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x61E2F70 Offset: 0x61E1570 VA: 0x1861E2F70
+	internal static bool Internal_InvokeDecremented(int nodeId) { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x61E32A0 Offset: 0x61E18A0 VA: 0x1861E32A0
+	internal static bool Internal_InvokeScrolled(int nodeId, AccessibilityScrollDirection direction) { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x61E2FD0 Offset: 0x61E15D0 VA: 0x1861E2FD0
+	internal static bool Internal_InvokeDismissed(int nodeId) { }
+
+	// RVA: 0x61E2EB0 Offset: 0x61E14B0 VA: 0x1861E2EB0
+	private static bool CreateNativeNodeWithData_Injected(in AccessibilityNodeData nodeData) { }
+
+	// RVA: 0x61E3320 Offset: 0x61E1920 VA: 0x1861E3320
+	private static void SetFrame_Injected(int nodeId, in Rect frame) { }
+}
+
+public static class SubsystemManager // TypeDefIndex: 36905
+{
+	// Fields
+	[CompilerGenerated]
+	[DebuggerBrowsable(0)]
+	private static Action beforeReloadSubsystems; // 0x0
+	[CompilerGenerated]
+	[DebuggerBrowsable(0)]
+	private static Action afterReloadSubsystems; // 0x8
+	private static List<IntegratedSubsystem> s_IntegratedSubsystems; // 0x10
+	private static List<SubsystemWithProvider> s_StandaloneSubsystems; // 0x18
+	private static List<Subsystem> s_DeprecatedSubsystems; // 0x20
+	[DebuggerBrowsable(0)]
+	[CompilerGenerated]
+	private static Action reloadSubsytemsStarted; // 0x28
+	[CompilerGenerated]
+	[DebuggerBrowsable(0)]
+	private static Action reloadSubsytemsCompleted; // 0x30
+
+	// Methods
+
+	[RequiredByNativeCode]
+	// RVA: 0x63C26F0 Offset: 0x63C0CF0 VA: 0x1863C26F0
+	private static void ReloadSubsystemsStarted() { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x63C2600 Offset: 0x63C0C00 VA: 0x1863C2600
+	private static void ReloadSubsystemsCompleted() { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x63C24E0 Offset: 0x63C0AE0 VA: 0x1863C24E0
+	private static void InitializeIntegratedSubsystem(IntPtr ptr, IntegratedSubsystem subsystem) { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x63C2140 Offset: 0x63C0740 VA: 0x1863C2140
+	private static void ClearSubsystems() { }
+
+	// RVA: 0x63C2860 Offset: 0x63C0E60 VA: 0x1863C2860
+	private static void StaticConstructScriptingClassMap() { }
+
+	// RVA: 0x63C2890 Offset: 0x63C0E90 VA: 0x1863C2890
+	private static void .cctor() { }
+
+	// RVA: -1 Offset: -1
+	public static void GetSubsystemDescriptors<T>(List<T> descriptors) { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0x11E15D0 Offset: 0x11DFBD0 VA: 0x1811E15D0
+	|-SubsystemManager.GetSubsystemDescriptors<object>
+	|
+	|-RVA: 0x11E1560 Offset: 0x11DFB60 VA: 0x1811E1560
+	|-SubsystemManager.GetSubsystemDescriptors<__Il2CppFullySharedGenericType>
+	*/
+
+	// RVA: -1 Offset: -1
+	public static void GetSubsystems<T>(List<T> subsystems) { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0x11E17E0 Offset: 0x11DFDE0 VA: 0x1811E17E0
+	|-SubsystemManager.GetSubsystems<object>
+	|
+	|-RVA: 0x11E1700 Offset: 0x11DFD00 VA: 0x1811E1700
+	|-SubsystemManager.GetSubsystems<__Il2CppFullySharedGenericType>
+	*/
+
+	// RVA: -1 Offset: -1
+	private static void AddSubsystemSubset<TBaseTypeInList, TQueryType>(List<TBaseTypeInList> copyFrom, List<TQueryType> copyTo) { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0x11E09D0 Offset: 0x11DEFD0 VA: 0x1811E09D0
+	|-SubsystemManager.AddSubsystemSubset<object, object>
+	|
+	|-RVA: 0x11E0590 Offset: 0x11DEB90 VA: 0x1811E0590
+	|-SubsystemManager.AddSubsystemSubset<__Il2CppFullySharedGenericType, __Il2CppFullySharedGenericType>
+	*/
+
+	[VisibleToOtherModules(new[] { "UnityEngine.XRModule" })]
+	// RVA: 0x63C2370 Offset: 0x63C0970 VA: 0x1863C2370
+	internal static IntegratedSubsystem GetIntegratedSubsystemByPtr(IntPtr ptr) { }
+
+	// RVA: 0x63C27E0 Offset: 0x63C0DE0 VA: 0x1863C27E0
+	internal static bool RemoveStandaloneSubsystem(SubsystemWithProvider subsystem) { }
+}
+
+public struct CameraBlendData // TypeDefIndex: 36916
+{
+	// Fields
+	public int CameraIndex; // 0x0
+	public float BlendTime; // 0x4
+	public float BlendWeight; // 0x8
+	public Type Type; // 0xC
+
+	// Methods
+
+	// RVA: 0xDEE480 Offset: 0xDECA80 VA: 0x180DEE480 Slot: 3
+	public override string ToString() { }
+}
+
+internal static class CameraCollisionsExtension // TypeDefIndex: 36918
+{
+	// Fields
+	private static readonly SphereCastCameraExtension.SphereCastResult _sphereCastResult; // 0x0
+
+	// Methods
+
+	// RVA: 0xDEE4E0 Offset: 0xDECAE0 VA: 0x180DEE4E0
+	public static Vector3 CalculateCameraShoulder(in Vector3 from, in Vector3 to, float cameraRadius, LayerMask layerMask, in string ignoreTag, float collisionCorrectionEps, ref float collisionCorrection) { }
+
+	// RVA: 0xDEE8F0 Offset: 0xDECEF0 VA: 0x180DEE8F0
+	public static Vector3 ResolveCollisionsOnCameraLine(in Vector3 shoulderPosition, in Vector3 expectedCameraPosition, float deltaTime, float cameraRadius, LayerMask layerMask, in string ignoreTag, float dampingIntoCollision, float dampingFromCollision, float collisionCorrectionEps, ref float collisionCorrection) { }
+
+	// RVA: 0xDEF220 Offset: 0xDED820 VA: 0x180DEF220
+	private static void .cctor() { }
+}
+
+public class MixingCamera : CinemachineVirtualCameraBase, ISerializationCallbackReceiver // TypeDefIndex: 36919
+{
+	// Fields
+	[SerializeField]
+	private List<CinemachineVirtualCameraBase> _cameras; // 0xA8
+	[SerializeField]
+	[HideInInspector]
+	private List<float> _weights; // 0xB0
+	private readonly Dictionary<ICinemachineCamera, int> _indexMap; // 0xB8
+	private CameraState _state; // 0xC0
+	[CompilerGenerated]
+	private Transform <LookAt>k__BackingField; // 0x1A8
+	[CompilerGenerated]
+	private Transform <Follow>k__BackingField; // 0x1B0
+
+	// Properties
+	public override Transform LookAt { get; set; }
+	public override Transform Follow { get; set; }
+	public override CameraState State { get; }
+	public List<CinemachineVirtualCameraBase> Cameras { get; }
+	public List<float> Weights { get; }
+
+	// Methods
+
+	[CompilerGenerated]
+	// RVA: 0x926B10 Offset: 0x925110 VA: 0x180926B10 Slot: 29
+	public override Transform get_LookAt() { }
+
+	[CompilerGenerated]
+	// RVA: 0x926E60 Offset: 0x925460 VA: 0x180926E60 Slot: 30
+	public override void set_LookAt(Transform value) { }
+
+	[CompilerGenerated]
+	// RVA: 0x926B00 Offset: 0x925100 VA: 0x180926B00 Slot: 31
+	public override Transform get_Follow() { }
+
+	[CompilerGenerated]
+	// RVA: 0x926E40 Offset: 0x925440 VA: 0x180926E40 Slot: 32
+	public override void set_Follow(Transform value) { }
+
+	// RVA: 0xDF3430 Offset: 0xDF1A30 VA: 0x180DF3430 Slot: 27
+	public override CameraState get_State() { }
+
+	// RVA: 0x8E1BC0 Offset: 0x8E01C0 VA: 0x1808E1BC0
+	public List<CinemachineVirtualCameraBase> get_Cameras() { }
+
+	// RVA: 0x8E1AE0 Offset: 0x8E00E0 VA: 0x1808E1AE0
+	public List<float> get_Weights() { }
+
+	// RVA: 0xDF2C80 Offset: 0xDF1280 VA: 0x180DF2C80 Slot: 45
+	public override void OnTargetObjectWarped(Transform target, Vector3 positionDelta) { }
+
+	// RVA: 0xDF2310 Offset: 0xDF0910 VA: 0x180DF2310 Slot: 46
+	public override void ForceCameraPosition(Vector3 pos, Quaternion rot) { }
+
+	// RVA: 0xDF2B80 Offset: 0xDF1180 VA: 0x180DF2B80 Slot: 28
+	public override bool IsLiveChild(ICinemachineCamera vcam, bool dominantChildOnly = False) { }
+
+	// RVA: 0xDF2E20 Offset: 0xDF1420 VA: 0x180DF2E20 Slot: 36
+	public override void OnTransitionFromCamera(ICinemachineCamera fromCam, Vector3 worldUp, float deltaTime) { }
+
+	// RVA: 0xDF24E0 Offset: 0xDF0AE0 VA: 0x180DF24E0 Slot: 35
+	public override void InternalUpdateCameraState(Vector3 worldUp, float deltaTime) { }
+
+	// RVA: 0x7B3360 Offset: 0x7B1960 VA: 0x1807B3360 Slot: 21
+	private void UnityEngine.ISerializationCallbackReceiver.OnBeforeSerialize() { }
+
+	// RVA: 0xDF3050 Offset: 0xDF1650 VA: 0x180DF3050 Slot: 22
+	private void UnityEngine.ISerializationCallbackReceiver.OnAfterDeserialize() { }
+
+	// RVA: 0xDF31C0 Offset: 0xDF17C0 VA: 0x180DF31C0
+	public void .ctor() { }
+}
+
+public class ZoomCamera : MixingCamera // TypeDefIndex: 36920
+{
+	// Fields
+	[SerializeField]
+	private float _zoomSpeed; // 0x1B8
+	[SerializeField]
+	private float _zoomPowerSpeed; // 0x1BC
+	[SerializeField]
+	[HideInInspector]
+	private float _zoom; // 0x1C0
+	private CinemachineVirtualCameraBase _zoomInCamera; // 0x1C8
+	private CinemachineVirtualCameraBase _zoomOutCamera; // 0x1D0
+	private bool _hasZoomInCamera; // 0x1D8
+	private bool _hasZoomOutCamera; // 0x1D9
+
+	// Properties
+	public float Zoom { get; }
+
+	// Methods
+
+	// RVA: 0xDF49C0 Offset: 0xDF2FC0 VA: 0x180DF49C0
+	public float get_Zoom() { }
+
+	// RVA: 0xDF4280 Offset: 0xDF2880 VA: 0x180DF4280
+	public void SetZoomInCamera(CinemachineVirtualCameraBase vcam) { }
+
+	// RVA: 0xDF4300 Offset: 0xDF2900 VA: 0x180DF4300
+	public void SetZoomOutCamera(CinemachineVirtualCameraBase vcam) { }
+
+	// RVA: 0xDF4380 Offset: 0xDF2980 VA: 0x180DF4380
+	public void SetZoom(float weight, bool force) { }
+
+	// RVA: 0xDF4730 Offset: 0xDF2D30 VA: 0x180DF4730
+	public void .ctor() { }
+}
+
+public class CinemachineAimingCameraFollow : Cinemachine3rdPersonFollow // TypeDefIndex: 36921
+{
+	// Fields
+	[Header("Rig aimed")]
+	public float FieldOfViewAimed; // 0x80
+	[Header("Rig aimed 3rd person")]
+	public Vector3 ShoulderOffsetAimed3stPerson; // 0x84
+	public float VerticalArmLengthAimed3stPerson; // 0x90
+	public float CameraDistanceAimed3stPerson; // 0x94
+	[Header("Rig aimed 1st person")]
+	public Vector3 ShoulderOffsetAimed1stPerson; // 0x98
+	public float VerticalArmLengthAimed1stPerson; // 0xA4
+	public float CameraDistanceAimed1stPerson; // 0xA8
+	[Range(0, 1)]
+	public float WeightAiming; // 0xAC
+	[Range(0, 1)]
+	public float WeightAimMode; // 0xB0
+	private Vector3 _previousFollowTargetPosition; // 0xB4
+	private Vector3 _dampingCorrection; // 0xC0
+	private float _camPosCollisionCorrection; // 0xCC
+	private float _cameraDistance; // 0xD0
+	private readonly float _eps; // 0xD4
+
+	// Properties
+	public Vector3 ShoulderOffsetAimed { get; }
+	public float VerticalArmLengthAimed { get; }
+	public float CameraDistanceAimed { get; }
+
+	// Methods
+
+	// RVA: 0xDF0490 Offset: 0xDEEA90 VA: 0x180DF0490
+	public Vector3 get_ShoulderOffsetAimed() { }
+
+	// RVA: 0xDF0530 Offset: 0xDEEB30 VA: 0x180DF0530
+	public float get_VerticalArmLengthAimed() { }
+
+	// RVA: 0xDF0440 Offset: 0xDEEA40 VA: 0x180DF0440
+	public float get_CameraDistanceAimed() { }
+
+	// RVA: 0xDEFD50 Offset: 0xDEE350 VA: 0x180DEFD50
+	private void OnValidate() { }
+
+	// RVA: 0xDEFC10 Offset: 0xDEE210 VA: 0x180DEFC10 Slot: 8
+	public override void MutateCameraState(ref CameraState curState, float deltaTime) { }
+
+	// RVA: 0xDEFE50 Offset: 0xDEE450 VA: 0x180DEFE50
+	private void PositionCamera(ref CameraState curState, float deltaTime) { }
+
+	// RVA: 0xDEF300 Offset: 0xDED900 VA: 0x180DEF300
+	public Vector3 GetCameraPosition(in Vector3 position, in Quaternion orientation, float weight, float weight2, out bool hasCollision) { }
+
+	// RVA: 0xDEF690 Offset: 0xDEDC90 VA: 0x180DEF690
+	private static Quaternion GetHeading(Quaternion targetRot, Vector3 up) { }
+
+	// RVA: 0xDEF940 Offset: 0xDEDF40 VA: 0x180DEF940
+	private void GetRawRigPositions(Vector3 root, Quaternion targetRot, Quaternion heading, float weight, float weight2, out Vector3 shoulder, out Vector3 hand) { }
+
+	// RVA: 0xDF0420 Offset: 0xDEEA20 VA: 0x180DF0420
+	public void .ctor() { }
+}
+
+public class MixingCameraBlendModel // TypeDefIndex: 36924
+{
+	// Fields
+	[TupleElementNames(new[] { "camera", "needBlend" })]
+	[CompilerGenerated]
+	private ValueTuple<CinemachineVirtualCameraBase, bool> <ActiveCamera>k__BackingField; // 0x10
+	[CompilerGenerated]
+	private bool <IsBlending>k__BackingField; // 0x20
+
+	// Properties
+	[TupleElementNames(new[] { "camera", "needBlend" })]
+	public ValueTuple<CinemachineVirtualCameraBase, bool> ActiveCamera { get; set; }
+	public bool IsBlending { get; set; }
+
+	// Methods
+
+	[CompilerGenerated]
+	// RVA: 0xC1F730 Offset: 0xC1DD30 VA: 0x180C1F730
+	public ValueTuple<CinemachineVirtualCameraBase, bool> get_ActiveCamera() { }
+
+	[CompilerGenerated]
+	// RVA: 0xDF13E0 Offset: 0xDEF9E0 VA: 0x180DF13E0
+	public void set_ActiveCamera(ValueTuple<CinemachineVirtualCameraBase, bool> value) { }
+
+	[CompilerGenerated]
+	// RVA: 0x858ED0 Offset: 0x8574D0 VA: 0x180858ED0
+	public bool get_IsBlending() { }
+
+	[CompilerGenerated]
+	// RVA: 0x858EE0 Offset: 0x8574E0 VA: 0x180858EE0
+	public void set_IsBlending(bool value) { }
+
+	// RVA: 0x7AA710 Offset: 0x7A8D10 VA: 0x1807AA710
+	public void .ctor() { }
+}
+
+public class MixingCameraBlendUpdater : IUpdater // TypeDefIndex: 36925
+{
+	// Fields
+	private readonly MixingCamera _mixingCamera; // 0x10
+	private readonly CinemachineBlenderSettings _blenderSettings; // 0x18
+	private readonly CinemachineBlendDefinition _defaultBlend; // 0x20
+	private readonly Dictionary<CinemachineVirtualCameraBase, int> _indexesByCamera; // 0x30
+	private readonly Dictionary<int, string> _namesByIndex; // 0x38
+	private readonly TimelineList<CameraBlendData> _blendList; // 0x40
+	private readonly float[] _weights; // 0x48
+	private readonly MixingCameraBlendModel _mixingCameraBlendModel; // 0x50
+	private readonly int _camerasCount; // 0x58
+	private CinemachineVirtualCameraBase _targetCamera; // 0x60
+
+	// Methods
+
+	// RVA: 0xDF2050 Offset: 0xDF0650 VA: 0x180DF2050
+	public void .ctor(MixingCamera mixingCamera, MixingCameraBlendModel mixingCameraBlendModel, CinemachineBlenderSettings blenderSettings, CinemachineBlendDefinition defaultBlend) { }
+
+	// RVA: 0xDF1E90 Offset: 0xDF0490 VA: 0x180DF1E90 Slot: 4
+	public void Update() { }
+
+	// RVA: 0xDF1AD0 Offset: 0xDF00D0 VA: 0x180DF1AD0
+	private void FillWeights() { }
+
+	// RVA: 0xDF1CF0 Offset: 0xDF02F0 VA: 0x180DF1CF0
+	private void GetWeight(float[] weights) { }
+
+	// RVA: 0xDF1570 Offset: 0xDEFB70 VA: 0x180DF1570
+	private void EvaluateBlend(float deltaTime) { }
+
+	// RVA: 0xDF1400 Offset: 0xDEFA00 VA: 0x180DF1400
+	private void ActivateCamera(CinemachineVirtualCameraBase camera, bool needBlend) { }
+}
+
+public class SphereCastCameraExtension.SphereCastResult // TypeDefIndex: 36926
+{
+	// Fields
+	public int HitCount; // 0x10
+	public RaycastHit[] Hits; // 0x18
+	public bool[] HitOverlaps; // 0x20
+
+	// Methods
+
+	// RVA: 0xDF3E50 Offset: 0xDF2450 VA: 0x180DF3E50
+	public void .ctor(int capacity = 8) { }
+
+	// RVA: 0xDF3DD0 Offset: 0xDF23D0 VA: 0x180DF3DD0
+	public void UpdateCapacity(int newCapacity) { }
+}
+
+internal static class SphereCastCameraExtension // TypeDefIndex: 36927
+{
+	// Fields
+	private static RaycastHit[] _sphereCastResults; // 0x0
+
+	// Methods
+
+	// RVA: 0xDF34D0 Offset: 0xDF1AD0 VA: 0x180DF34D0
+	public static void CameraLineSphereCast(in Vector3 from, in Vector3 direction, float length, float radius, int layerMask, in string ignoreTag, SphereCastCameraExtension.SphereCastResult result) { }
+
+	// RVA: 0xDF3D60 Offset: 0xDF2360 VA: 0x180DF3D60
+	private static void .cctor() { }
+}
+
+public class SkyController : MonoBehaviour // TypeDefIndex: 37011
+{
+	// Fields
+	private static readonly int _customMainLightWorldToLight; // 0x0
+	private static readonly Matrix4x4 _directionalLightProjection; // 0x4
+	[SerializeField]
+	public SkySettings Settings; // 0x20
+	[SerializeField]
+	public Transform LightTransform; // 0x28
+	[SerializeField]
+	public Light MainLight; // 0x30
+	[SerializeField]
+	public bool EnableFogInEditor; // 0x38
+	[SerializeField]
+	public Light[] AdditionalLights; // 0x40
+	private UniversalAdditionalLightData _mainLightUniversalAdditionalLightData; // 0x48
+	private Camera _camera; // 0x50
+	private AmbientMode _previousAmbientMode; // 0x58
+	private float _scrollFactor; // 0x5C
+	private Texture2D _sunGlowGradientTexture; // 0x60
+	private bool _lightBakingInProcess; // 0x68
+
+	// Properties
+	public bool LightBakingInProcess { get; set; }
+
+	// Methods
+
+	// RVA: 0x9BD930 Offset: 0x9BBF30 VA: 0x1809BD930
+	public bool get_LightBakingInProcess() { }
+
+	// RVA: 0x51AADA0 Offset: 0x51A93A0 VA: 0x1851AADA0
+	public void set_LightBakingInProcess(bool value) { }
+
+	// RVA: 0x51AAA80 Offset: 0x51A9080 VA: 0x1851AAA80
+	public void Update() { }
+
+	// RVA: 0xD7EF00 Offset: 0xD7D500 VA: 0x180D7EF00
+	public void SetMainLightActive(bool isActive) { }
+
+	// RVA: 0x51A9710 Offset: 0x51A7D10 VA: 0x1851A9710
+	private void UpdateMainLightCookie() { }
+
+	// RVA: 0x51A7C20 Offset: 0x51A6220 VA: 0x1851A7C20
+	private void GetLightUVScaleOffset(UniversalAdditionalLightData additionalLightData, out Matrix4x4 uvScaleMatrix, out Matrix4x4 uvOffsetMatrix) { }
+
+	// RVA: 0x51A8880 Offset: 0x51A6E80 VA: 0x1851A8880
+	private void UpdateCharacterSecondLight() { }
+
+	// RVA: 0x51AA810 Offset: 0x51A8E10 VA: 0x1851AA810
+	public void UpdateSunGlowGradientTexture() { }
+
+	// RVA: 0x51A9F40 Offset: 0x51A8540 VA: 0x1851A9F40
+	private void UpdateSkybox() { }
+
+	// RVA: 0x51A8960 Offset: 0x51A6F60 VA: 0x1851A8960
+	private void UpdateFog() { }
+
+	// RVA: 0x51A8010 Offset: 0x51A6610 VA: 0x1851A8010
+	private void SetBakedAmbientLight() { }
+
+	// RVA: 0x51A8430 Offset: 0x51A6A30 VA: 0x1851A8430
+	private void UpdateAmbientLight() { }
+
+	// RVA: 0x51A9E40 Offset: 0x51A8440 VA: 0x1851A9E40
+	private void UpdateReflections() { }
+
+	// RVA: 0x51A7F80 Offset: 0x51A6580 VA: 0x1851A7F80
+	private float RayOriginTerm(float density, float heightFalloff, float heightOffset, Camera cam) { }
+
+	// RVA: 0x51A7EB0 Offset: 0x51A64B0 VA: 0x1851A7EB0
+	private void OnDisable() { }
+
+	// RVA: 0x51AAD90 Offset: 0x51A9390 VA: 0x1851AAD90
+	public void .ctor() { }
+
+	// RVA: 0x51AACD0 Offset: 0x51A92D0 VA: 0x1851AACD0
+	private static void .cctor() { }
+}
+
+public class VRDeviceActiveControllersAnalytic : VRDeviceAnalyticBase // TypeDefIndex: 37026
+{
+	// Fields
+	public string[] vr_active_controllers; // 0x30
+
+	// Methods
+
+	[RequiredByNativeCode]
+	// RVA: 0x66D95A0 Offset: 0x66D7BA0 VA: 0x1866D95A0
+	internal static VRDeviceActiveControllersAnalytic CreateVRDeviceActiveControllersAnalytic() { }
+
+	// RVA: 0x66D9630 Offset: 0x66D7C30 VA: 0x1866D9630
+	public void .ctor() { }
+}
+
+public class PackageManagerBaseAnalytic : AnalyticsEventBase // TypeDefIndex: 37036
+{
+	// Fields
+	public long start_ts; // 0x30
+	public long duration; // 0x38
+	public bool blocking; // 0x40
+	public string package_id; // 0x48
+	public int status_code; // 0x50
+	public string error_message; // 0x58
+
+	// Methods
+
+	// RVA: 0x66D8300 Offset: 0x66D6900 VA: 0x1866D8300
+	public void .ctor(string eventName) { }
+}
+
+public class PackageManagerAddPackageAnalytic : PackageManagerBaseAnalytic // TypeDefIndex: 37037
+{
+	// Methods
+
+	// RVA: 0x66D8280 Offset: 0x66D6880 VA: 0x1866D8280
+	public void .ctor() { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x66D81D0 Offset: 0x66D67D0 VA: 0x1866D81D0
+	internal static PackageManagerAddPackageAnalytic CreatePackageManagerAddPackageAnalytic() { }
+}
+
+public class PackageManagerTestAnalytic : PackageManagerBaseAnalytic // TypeDefIndex: 37038
+{
+	// Methods
+
+	// RVA: 0x66D8B30 Offset: 0x66D7130 VA: 0x1866D8B30
+	public void .ctor() { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x66D8A80 Offset: 0x66D7080 VA: 0x1866D8A80
+	internal static PackageManagerTestAnalytic CreatePackageManagerTestAnalytic() { }
+}
+
+public class PackageManagerRemovePackageAnalytic : PackageManagerBaseAnalytic // TypeDefIndex: 37039
+{
+	// Methods
+
+	// RVA: 0x66D8540 Offset: 0x66D6B40 VA: 0x1866D8540
+	public void .ctor() { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x66D8490 Offset: 0x66D6A90 VA: 0x1866D8490
+	internal static PackageManagerRemovePackageAnalytic CreatePackageManagerRemovePackageAnalytic() { }
+}
+
+public class PackageManagerResolvePackageAnalytic : PackageManagerBaseAnalytic // TypeDefIndex: 37040
+{
+	// Fields
+	public string[] packages; // 0x60
+	public string[] package_registries; // 0x68
+	public string[] package_signatures; // 0x70
+	public string[] package_sources; // 0x78
+	public string[] package_types; // 0x80
+	public string[] package_compliance_statuses; // 0x88
+	public string[] package_signature_errorCodes; // 0x90
+	public string[] package_publishing_channels; // 0x98
+
+	// Methods
+
+	// RVA: 0x66D88D0 Offset: 0x66D6ED0 VA: 0x1866D88D0
+	public void .ctor() { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x66D8820 Offset: 0x66D6E20 VA: 0x1866D8820
+	internal static PackageManagerResolvePackageAnalytic CreatePackageManagerResolvePackageAnalytic() { }
+}
+
+public class PackageManagerEmbedPackageAnalytic : PackageManagerBaseAnalytic // TypeDefIndex: 37041
+{
+	// Methods
+
+	// RVA: 0x66D8410 Offset: 0x66D6A10 VA: 0x1866D8410
+	public void .ctor() { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x66D8360 Offset: 0x66D6960 VA: 0x1866D8360
+	internal static PackageManagerEmbedPackageAnalytic CreatePackageManagerEmbedPackageAnalytic() { }
+}
+
+public class PackageManagerResetPackageAnalytic : PackageManagerBaseAnalytic // TypeDefIndex: 37042
+{
+	// Methods
+
+	// RVA: 0x66D8670 Offset: 0x66D6C70 VA: 0x1866D8670
+	public void .ctor() { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x66D85C0 Offset: 0x66D6BC0 VA: 0x1866D85C0
+	internal static PackageManagerResetPackageAnalytic CreatePackageManagerResetPackageAnalytic() { }
+}
+
+public class PackageManagerResolveErrorPackageAnalytic : PackageManagerBaseAnalytic // TypeDefIndex: 37043
+{
+	// Fields
+	public string reason; // 0x60
+	public string action; // 0x68
+
+	// Methods
+
+	// RVA: 0x66D87A0 Offset: 0x66D6DA0 VA: 0x1866D87A0
+	public void .ctor() { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x66D86F0 Offset: 0x66D6CF0 VA: 0x1866D86F0
+	internal static PackageManagerResolveErrorPackageAnalytic CreatePackageManagerResolveErrorPackageAnalytic() { }
+}
+
+public class PackageManagerStartServerPackageAnalytic : PackageManagerBaseAnalytic // TypeDefIndex: 37044
+{
+	// Methods
+
+	// RVA: 0x66D8A00 Offset: 0x66D7000 VA: 0x1866D8A00
+	public void .ctor() { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x66D8950 Offset: 0x66D6F50 VA: 0x1866D8950
+	internal static PackageManagerStartServerPackageAnalytic CreatePackageManagerStartServerPackageAnalytic() { }
+}
+
+public struct VFXCameraXRSettings // TypeDefIndex: 37057
+{
+	// Fields
+	public uint viewTotal; // 0x0
+	public uint viewCount; // 0x4
+	public uint viewOffset; // 0x8
+}
+
+public static class VFXManager // TypeDefIndex: 37060
+{
+	// Fields
+	private static readonly VFXCameraXRSettings kDefaultCameraXRSettings; // 0x0
+
+	// Methods
+
+	// RVA: 0x66E15D0 Offset: 0x66DFBD0 VA: 0x1866E15D0
+	public static void ProcessCameraCommand(Camera cam, CommandBuffer cmd, VFXCameraXRSettings camXRSettings, CullingResults results) { }
+
+	// RVA: 0x66E13C0 Offset: 0x66DF9C0 VA: 0x1866E13C0
+	private static void Internal_ProcessCameraCommand(Camera cam, CommandBuffer cmd, VFXCameraXRSettings camXRSettings, IntPtr cullResults, IntPtr customPassCullResults) { }
+
+	// RVA: 0x66E1510 Offset: 0x66DFB10 VA: 0x1866E1510
+	public static VFXCameraBufferTypes IsCameraBufferNeeded(Camera cam) { }
+
+	// RVA: 0x66E1780 Offset: 0x66DFD80 VA: 0x1866E1780
+	public static void SetCameraBuffer(Camera cam, VFXCameraBufferTypes type, Texture buffer, int x, int y, int width, int height) { }
+
+	// RVA: 0x66E18A0 Offset: 0x66DFEA0 VA: 0x1866E18A0
+	private static void .cctor() { }
+
+	// RVA: 0x66E1350 Offset: 0x66DF950 VA: 0x1866E1350
+	private static void Internal_ProcessCameraCommand_Injected(IntPtr cam, IntPtr cmd, in VFXCameraXRSettings camXRSettings, IntPtr cullResults, IntPtr customPassCullResults) { }
+
+	// RVA: 0x66E14D0 Offset: 0x66DFAD0 VA: 0x1866E14D0
+	private static VFXCameraBufferTypes IsCameraBufferNeeded_Injected(IntPtr cam) { }
+
+	// RVA: 0x66E1720 Offset: 0x66DFD20 VA: 0x1866E1720
+	private static void SetCameraBuffer_Injected(IntPtr cam, VFXCameraBufferTypes type, IntPtr buffer, int x, int y, int width, int height) { }
+}
+
+public abstract class MaterialSettings.CharacterMaterialTuner // TypeDefIndex: 37196
+{
+	// Properties
+	public abstract MaterialSettings.MaterialStrategyHolder Beard { get; }
+	public abstract MaterialSettings.MaterialStrategyHolder Body { get; }
+	public abstract MaterialSettings.MaterialStrategyHolder Hair { get; }
+	public abstract MaterialSettings.MaterialStrategyHolder Head { get; }
+	public abstract MaterialSettings.MaterialStrategyHolder Bag { get; }
+	public abstract MaterialSettings.MaterialStrategyHolder Mask { get; }
+	public abstract MaterialSettings.MaterialStrategyHolder Keychain { get; }
+
+	// Methods
+
+	// RVA: -1 Offset: -1 Slot: 4
+	public abstract MaterialSettings.MaterialStrategyHolder get_Beard();
+
+	// RVA: -1 Offset: -1 Slot: 5
+	public abstract MaterialSettings.MaterialStrategyHolder get_Body();
+
+	// RVA: -1 Offset: -1 Slot: 6
+	public abstract MaterialSettings.MaterialStrategyHolder get_Hair();
+
+	// RVA: -1 Offset: -1 Slot: 7
+	public abstract MaterialSettings.MaterialStrategyHolder get_Head();
+
+	// RVA: -1 Offset: -1 Slot: 8
+	public abstract MaterialSettings.MaterialStrategyHolder get_Bag();
+
+	// RVA: -1 Offset: -1 Slot: 9
+	public abstract MaterialSettings.MaterialStrategyHolder get_Mask();
+
+	// RVA: -1 Offset: -1 Slot: 10
+	public abstract MaterialSettings.MaterialStrategyHolder get_Keychain();
+
+	// RVA: 0x7AA710 Offset: 0x7A8D10 VA: 0x1807AA710
+	protected void .ctor() { }
+}
+
+public class RenderersCullingController : MonoBehaviour // TypeDefIndex: 37213
+{
+	// Fields
+	private List<Renderer> _renderers; // 0x20
+	private List<Renderer> _hidingObjectRenderers; // 0x28
+	private Camera _camera; // 0x30
+	private RenderersVisibility _visibility; // 0x38
+	private RenderersCuller[] _renderersCullers; // 0x40
+	private JobHandle _jobHandle; // 0x48
+	private bool _cullingJobStarted; // 0x58
+	[Range(0, 1300)]
+	public float Distance; // 0x5C
+
+	// Properties
+	public List<Renderer> Renderers { get; }
+	public List<Renderer> HidingObjectRenderers { get; }
+
+	// Methods
+
+	// RVA: 0x7AB150 Offset: 0x7A9750 VA: 0x1807AB150
+	public List<Renderer> get_Renderers() { }
+
+	// RVA: 0x7AA000 Offset: 0x7A8600 VA: 0x1807AA000
+	public List<Renderer> get_HidingObjectRenderers() { }
+
+	// RVA: 0x4F73740 Offset: 0x4F71D40 VA: 0x184F73740
+	public void ManualUpdate(RenderersCullingCommonSettings commonSettings, RenderersCullingPreset renderersCullingPreset, RenderersCullingPreset hidingObjectRenderersCullingPreset) { }
+
+	// RVA: 0x4F73A50 Offset: 0x4F72050 VA: 0x184F73A50
+	private void OnEnable() { }
+
+	// RVA: 0x4F73A60 Offset: 0x4F72060 VA: 0x184F73A60
+	private void ReInitialize() { }
+
+	// RVA: 0x4F736C0 Offset: 0x4F71CC0 VA: 0x184F736C0
+	private void LateUpdate() { }
+
+	// RVA: 0x4F73A10 Offset: 0x4F72010 VA: 0x184F73A10
+	private void OnDisable() { }
+
+	// RVA: 0x4F73530 Offset: 0x4F71B30 VA: 0x184F73530
+	private void FreeArrayMemory() { }
+
+	// RVA: 0x4F73BF0 Offset: 0x4F721F0 VA: 0x184F73BF0
+	public void SetRenderers(List<Renderer> renderers, List<Renderer> hidingObjectRenderers, RenderersVisibility visibility) { }
+
+	// RVA: 0x4F73C80 Offset: 0x4F72280 VA: 0x184F73C80
+	public void .ctor() { }
+}
+
+public class RenderersCullingEntityRoom // TypeDefIndex: 37215
+{
+	// Fields
+	[CompilerGenerated]
+	[SerializeField]
+	private int <EntityId>k__BackingField; // 0x10
+	[CompilerGenerated]
+	[SerializeField]
+	private int <RoomId>k__BackingField; // 0x14
+
+	// Properties
+	public int EntityId { get; set; }
+	public int RoomId { get; set; }
+
+	// Methods
+
+	[CompilerGenerated]
+	// RVA: 0x7AA080 Offset: 0x7A8680 VA: 0x1807AA080
+	public int get_EntityId() { }
+
+	[CompilerGenerated]
+	// RVA: 0x7AB1A0 Offset: 0x7A97A0 VA: 0x1807AB1A0
+	private void set_EntityId(int value) { }
+
+	[CompilerGenerated]
+	// RVA: 0x7AB160 Offset: 0x7A9760 VA: 0x1807AB160
+	public int get_RoomId() { }
+
+	[CompilerGenerated]
+	// RVA: 0x7AB1B0 Offset: 0x7A97B0 VA: 0x1807AB1B0
+	private void set_RoomId(int value) { }
+
+	// RVA: 0x25CEFC0 Offset: 0x25CD5C0 VA: 0x1825CEFC0
+	public void .ctor(int entityId, int roomId) { }
+}
+
+public class RenderersCullingRoomModel // TypeDefIndex: 37219
+{
+	// Fields
+	[CompilerGenerated]
+	private readonly RenderersCullingRoom <Room>k__BackingField; // 0x10
+	[CompilerGenerated]
+	private bool <IsCulled>k__BackingField; // 0x18
+
+	// Properties
+	public RenderersCullingRoom Room { get; }
+	public bool IsCulled { get; set; }
+
+	// Methods
+
+	// RVA: 0x7AA8B0 Offset: 0x7A8EB0 VA: 0x1807AA8B0
+	public void .ctor(RenderersCullingRoom room) { }
+
+	[CompilerGenerated]
+	// RVA: 0x7EC6B0 Offset: 0x7EACB0 VA: 0x1807EC6B0
+	public RenderersCullingRoom get_Room() { }
+
+	[CompilerGenerated]
+	// RVA: 0xA25F30 Offset: 0xA24530 VA: 0x180A25F30
+	public bool get_IsCulled() { }
+
+	[CompilerGenerated]
+	// RVA: 0xA25F40 Offset: 0xA24540 VA: 0x180A25F40
+	public void set_IsCulled(bool value) { }
+}
+
+public abstract class CharacterAnimatorSimulationBehavior : MonoBehaviour // TypeDefIndex: 37240
+{
+	// Properties
+	public abstract string BehaviorName { get; }
+
+	// Methods
+
+	// RVA: -1 Offset: -1 Slot: 4
+	public abstract string get_BehaviorName();
+
+	// RVA: -1 Offset: -1 Slot: 5
+	public abstract IEnumerator Execute(CharacterAnimatorSimulationController controller);
+
+	// RVA: 0x7B78C0 Offset: 0x7B5EC0 VA: 0x1807B78C0
+	protected void .ctor() { }
+}
+
+private sealed class CharacterAnimatorSimulationController.<RunBehaviorRoutine>d__14 : IEnumerator<object>, IEnumerator, IDisposable // TypeDefIndex: 37241
+{
+	// Fields
+	private int <>1__state; // 0x10
+	private object <>2__current; // 0x18
+	public CharacterAnimatorSimulationBehavior behavior; // 0x20
+	public CharacterAnimatorSimulationController <>4__this; // 0x28
+
+	// Properties
+	private object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+	private object System.Collections.IEnumerator.Current { get; }
+
+	// Methods
+
+	[DebuggerHidden]
+	// RVA: 0x7AA990 Offset: 0x7A8F90 VA: 0x1807AA990
+	public void .ctor(int <>1__state) { }
+
+	[DebuggerHidden]
+	// RVA: 0x7B3360 Offset: 0x7B1960 VA: 0x1807B3360 Slot: 5
+	private void System.IDisposable.Dispose() { }
+
+	// RVA: 0x902A20 Offset: 0x901020 VA: 0x180902A20 Slot: 6
+	private bool MoveNext() { }
+
+	[DebuggerHidden]
+	// RVA: 0x7E7130 Offset: 0x7E5730 VA: 0x1807E7130 Slot: 4
+	private object System.Collections.Generic.IEnumerator<System.Object>.get_Current() { }
+
+	[DebuggerHidden]
+	// RVA: 0x902AB0 Offset: 0x9010B0 VA: 0x180902AB0 Slot: 8
+	private void System.Collections.IEnumerator.Reset() { }
+
+	[DebuggerHidden]
+	// RVA: 0x7E7130 Offset: 0x7E5730 VA: 0x1807E7130 Slot: 7
+	private object System.Collections.IEnumerator.get_Current() { }
+}
+
+public class CharacterAnimatorSimulationController : MonoBehaviour // TypeDefIndex: 37242
+{
+	// Fields
+	[SerializeField]
+	private Animator _animator; // 0x20
+	[SerializeField]
+	private Transform _characterTransform; // 0x28
+	private CharacterAnimatorSimulationBehavior[] _behaviors; // 0x30
+	private Coroutine _activeSimulation; // 0x38
+
+	// Properties
+	public Animator Animator { get; }
+	public Transform CharacterTransform { get; }
+	public CharacterAnimatorSimulationBehavior[] Behaviors { get; }
+
+	// Methods
+
+	// RVA: 0x7AB150 Offset: 0x7A9750 VA: 0x1807AB150
+	public Animator get_Animator() { }
+
+	// RVA: 0x7AA000 Offset: 0x7A8600 VA: 0x1807AA000
+	public Transform get_CharacterTransform() { }
+
+	// RVA: 0x7BB030 Offset: 0x7B9630 VA: 0x1807BB030
+	public CharacterAnimatorSimulationBehavior[] get_Behaviors() { }
+
+	// RVA: 0x900DE0 Offset: 0x8FF3E0 VA: 0x180900DE0
+	private void Awake() { }
+
+	// RVA: 0x900DE0 Offset: 0x8FF3E0 VA: 0x180900DE0
+	public void CollectBehaviors() { }
+
+	// RVA: 0x900EC0 Offset: 0x8FF4C0 VA: 0x180900EC0
+	public void RunBehavior(CharacterAnimatorSimulationBehavior behavior) { }
+
+	// RVA: 0x901030 Offset: 0x8FF630 VA: 0x180901030
+	public void StopActiveSimulation() { }
+
+	[IteratorStateMachine(typeof(CharacterAnimatorSimulationController.<RunBehaviorRoutine>d__14))]
+	// RVA: 0x900E30 Offset: 0x8FF430 VA: 0x180900E30
+	private IEnumerator RunBehaviorRoutine(CharacterAnimatorSimulationBehavior behavior) { }
+
+	// RVA: 0x7B78C0 Offset: 0x7B5EC0 VA: 0x1807B78C0
+	public void .ctor() { }
+}
+
+private sealed class WalkForwardCharacterAnimatorSimulationBehavior.<Execute>d__11 : IEnumerator<object>, IEnumerator, IDisposable // TypeDefIndex: 37243
+{
+	// Fields
+	private int <>1__state; // 0x10
+	private object <>2__current; // 0x18
+	public CharacterAnimatorSimulationController controller; // 0x20
+	public WalkForwardCharacterAnimatorSimulationBehavior <>4__this; // 0x28
+	private Animator <animator>5__2; // 0x30
+	private float <elapsed>5__3; // 0x38
+
+	// Properties
+	private object System.Collections.Generic.IEnumerator<System.Object>.Current { get; }
+	private object System.Collections.IEnumerator.Current { get; }
+
+	// Methods
+
+	[DebuggerHidden]
+	// RVA: 0x7AA990 Offset: 0x7A8F90 VA: 0x1807AA990
+	public void .ctor(int <>1__state) { }
+
+	[DebuggerHidden]
+	// RVA: 0x7B3360 Offset: 0x7B1960 VA: 0x1807B3360 Slot: 5
+	private void System.IDisposable.Dispose() { }
+
+	// RVA: 0x902710 Offset: 0x900D10 VA: 0x180902710 Slot: 6
+	private bool MoveNext() { }
+
+	[DebuggerHidden]
+	// RVA: 0x7E7130 Offset: 0x7E5730 VA: 0x1807E7130 Slot: 4
+	private object System.Collections.Generic.IEnumerator<System.Object>.get_Current() { }
+
+	[DebuggerHidden]
+	// RVA: 0x9029E0 Offset: 0x900FE0 VA: 0x1809029E0 Slot: 8
+	private void System.Collections.IEnumerator.Reset() { }
+
+	[DebuggerHidden]
+	// RVA: 0x7E7130 Offset: 0x7E5730 VA: 0x1807E7130 Slot: 7
+	private object System.Collections.IEnumerator.get_Current() { }
+}
+
+public class WalkForwardCharacterAnimatorSimulationBehavior : CharacterAnimatorSimulationBehavior // TypeDefIndex: 37244
+{
+	// Fields
+	private static readonly int MoveSpeed; // 0x0
+	private static readonly int VelocityX; // 0x4
+	private static readonly int VelocityY; // 0x8
+	private static readonly int MovementInputActive; // 0xC
+	private static readonly int StartStopMode; // 0x10
+	private static readonly int Grounded; // 0x14
+	[SerializeField]
+	private string _behaviorName; // 0x20
+	[SerializeField]
+	private float _duration; // 0x28
+	[SerializeField]
+	private float _animationSpeed; // 0x2C
+
+	// Properties
+	public override string BehaviorName { get; }
+
+	// Methods
+
+	// RVA: 0x7AB150 Offset: 0x7A9750 VA: 0x1807AB150 Slot: 4
+	public override string get_BehaviorName() { }
+
+	[IteratorStateMachine(typeof(WalkForwardCharacterAnimatorSimulationBehavior.<Execute>d__11))]
+	// RVA: 0x902BD0 Offset: 0x9011D0 VA: 0x180902BD0 Slot: 5
+	public override IEnumerator Execute(CharacterAnimatorSimulationController controller) { }
+
+	// RVA: 0x902D90 Offset: 0x901390 VA: 0x180902D90
+	public void .ctor() { }
+
+	// RVA: 0x902C60 Offset: 0x901260 VA: 0x180902C60
+	private static void .cctor() { }
+}
+
+public class AlphaImageTweenAnimation : ImageTweenAnimation // TypeDefIndex: 37252
+{
+	// Methods
+
+	// RVA: 0x5A93510 Offset: 0x5A91B10 VA: 0x185A93510 Slot: 17
+	protected override void SetValue(float value) { }
+
+	// RVA: 0x3580E90 Offset: 0x357F490 VA: 0x183580E90
+	public void .ctor() { }
+}
+
+public class AnchoredPositionTweenAnimation : TweenAnimation // TypeDefIndex: 37255
+{
+	// Fields
+	[Space]
+	[Header("Object")]
+	[SerializeField]
+	private Vector2 _from; // 0x40
+	[SerializeField]
+	private Vector2 _to; // 0x48
+	private RectTransform _transform; // 0x50
+
+	// Properties
+	public RectTransform Transform { get; }
+
+	// Methods
+
+	// RVA: 0x5A93A10 Offset: 0x5A92010 VA: 0x185A93A10
+	public RectTransform get_Transform() { }
+
+	// RVA: 0x5A937B0 Offset: 0x5A91DB0 VA: 0x185A937B0 Slot: 15
+	protected override void SetAnimationProgress(float progress) { }
+
+	// RVA: 0x5A93910 Offset: 0x5A91F10 VA: 0x185A93910
+	private void SetValue(Vector2 value) { }
+
+	// RVA: 0x3580E90 Offset: 0x357F490 VA: 0x183580E90
+	public void .ctor() { }
+}
+
+public class PositionTweenAnimation : TransformTweenAnimation // TypeDefIndex: 37262
+{
+	// Fields
+	[SerializeField]
+	private bool _inLocal; // 0x60
+
+	// Methods
+
+	// RVA: 0x5A93E00 Offset: 0x5A92400 VA: 0x185A93E00 Slot: 17
+	protected override void SetValue(Vector3 value) { }
+
+	// RVA: 0x3580E90 Offset: 0x357F490 VA: 0x183580E90
+	public void .ctor() { }
+}
+
+public struct TriggerZonesEntityData // TypeDefIndex: 37282
+{
+	// Fields
+	public Action<int, Collider> OnTriggerEnterCallback; // 0x0
+	public Action<int, Collider> OnTriggerExitCallback; // 0x8
+	public Collider Collider; // 0x10
+	public Transform Transform; // 0x18
+	public Vector3 LastPosition; // 0x20
+	public Quaternion LastOrientation; // 0x2C
+	public int RegularGridId; // 0x3C
+	public int DynamicGroupId; // 0x40
+	public bool WasLogNonFiniteBounds; // 0x44
+}
+
+public class TargetModel // TypeDefIndex: 37362
+{
+	// Fields
+	private int _enableCounter; // 0x10
+	private bool _hasTarget; // 0x14
+	private ITargetProvider _targetProvider; // 0x18
+	private ITargetObject _targetObject; // 0x20
+	[CompilerGenerated]
+	private bool <MoreThenOneActions>k__BackingField; // 0x28
+	[CompilerGenerated]
+	private int <CurrentAction>k__BackingField; // 0x2C
+	[CompilerGenerated]
+	private int <CurrentActionItem>k__BackingField; // 0x30
+
+	// Properties
+	public bool MoreThenOneActions { get; set; }
+	public bool IsEnabled { get; }
+	public int CurrentAction { get; set; }
+	public int CurrentActionItem { get; set; }
+
+	// Methods
+
+	[CompilerGenerated]
+	// RVA: 0x9293E0 Offset: 0x9279E0 VA: 0x1809293E0
+	public bool get_MoreThenOneActions() { }
+
+	[CompilerGenerated]
+	// RVA: 0x9293F0 Offset: 0x9279F0 VA: 0x1809293F0
+	private void set_MoreThenOneActions(bool value) { }
+
+	// RVA: 0x7AA990 Offset: 0x7A8F90 VA: 0x1807AA990
+	public void .ctor(int enableCounter = 1) { }
+
+	// RVA: 0xFE4B70 Offset: 0xFE3170 VA: 0x180FE4B70
+	public bool get_IsEnabled() { }
+
+	[CompilerGenerated]
+	// RVA: 0x972E20 Offset: 0x971420 VA: 0x180972E20
+	public int get_CurrentAction() { }
+
+	[CompilerGenerated]
+	// RVA: 0x972E50 Offset: 0x971450 VA: 0x180972E50
+	private void set_CurrentAction(int value) { }
+
+	[CompilerGenerated]
+	// RVA: 0x7E5560 Offset: 0x7E3B60 VA: 0x1807E5560
+	public int get_CurrentActionItem() { }
+
+	[CompilerGenerated]
+	// RVA: 0x8BC9F0 Offset: 0x8BAFF0 VA: 0x1808BC9F0
+	private void set_CurrentActionItem(int value) { }
+
+	// RVA: 0x5750140 Offset: 0x574E740 VA: 0x185750140
+	public int GetGlobalActionIndex() { }
+
+	// RVA: 0x57505B0 Offset: 0x574EBB0 VA: 0x1857505B0
+	public void SetActionByGlobalIndex(int globalIndex) { }
+
+	// RVA: 0x57500F0 Offset: 0x574E6F0 VA: 0x1857500F0
+	public void Disable() { }
+
+	// RVA: 0x28E2180 Offset: 0x28E0780 VA: 0x1828E2180
+	public void Enable() { }
+
+	// RVA: 0x5750330 Offset: 0x574E930 VA: 0x185750330
+	public void NextActionItem() { }
+
+	// RVA: 0x5750470 Offset: 0x574EA70 VA: 0x185750470
+	public void PrevActionItem() { }
+
+	// RVA: 0x57500B0 Offset: 0x574E6B0 VA: 0x1857500B0
+	public void Clear() { }
+
+	// RVA: 0x5750810 Offset: 0x574EE10 VA: 0x185750810
+	public void SetTarget(bool hasTarget, ITargetObject targetObject, ITargetProvider targetProvider) { }
+
+	// RVA: 0x5750320 Offset: 0x574E920 VA: 0x185750320
+	public bool HasTarget() { }
+
+	// RVA: 0x5750A30 Offset: 0x574F030 VA: 0x185750A30
+	public bool TryGetTarget(out ITargetObject targetObject, out ITargetProvider targetProvider) { }
+}
+
+public sealed class AnalyticsSessionInfo.IdentityTokenChanged : MulticastDelegate // TypeDefIndex: 37392
+{
+	// Methods
+
+	// RVA: 0x7AB080 Offset: 0x7A9680 VA: 0x1807AB080
+	public void .ctor(object object, IntPtr method) { }
+
+	// RVA: 0x7AB070 Offset: 0x7A9670 VA: 0x1807AB070 Slot: 13
+	public virtual void Invoke(string token) { }
+}
+
+private sealed class EosSteamAuthorizer.<>c__DisplayClass3_0 // TypeDefIndex: 37439
+{
+	// Fields
+	public EosSteamAuthorizer <>4__this; // 0x10
+	public ConnectInterface connectInterface; // 0x18
+	public Awaiter<IEither<string, IdToken>> awaiter; // 0x20
+
+	// Methods
+
+	// RVA: 0x7AA710 Offset: 0x7A8D10 VA: 0x1807AA710
+	public void .ctor() { }
+
+	// RVA: 0xFE4730 Offset: 0xFE2D30 VA: 0x180FE4730
+	internal void <Authorize>b__0(ref LoginCallbackInfo loginData) { }
+}
+
+private sealed class EosSteamAuthorizer.<>c__DisplayClass4_0 // TypeDefIndex: 37440
+{
+	// Fields
+	public Awaiter<IEither<string, IdToken>> awaiter; // 0x10
+	public EosSteamAuthorizer <>4__this; // 0x18
+	public ConnectInterface connectInterface; // 0x20
+
+	// Methods
+
+	// RVA: 0x7AA710 Offset: 0x7A8D10 VA: 0x1807AA710
+	public void .ctor() { }
+
+	// RVA: 0xFE4B80 Offset: 0xFE3180 VA: 0x180FE4B80
+	internal void <CreateUser>b__0(ref CreateUserCallbackInfo createUserData) { }
+}
+
+private struct EosSteamAuthorizer.<Login>d__2 : IAsyncStateMachine // TypeDefIndex: 37441
+{
+	// Fields
+	public int <>1__state; // 0x0
+	public AsyncBuilder<IEither<string, IdToken>> <>t__builder; // 0x8
+	public EosSteamAuthorizer <>4__this; // 0x10
+	public ConnectInterface connectInterface; // 0x18
+	private object <>u__1; // 0x20
+
+	// Methods
+
+	// RVA: 0xFE3C00 Offset: 0xFE2200 VA: 0x180FE3C00 Slot: 4
+	private void MoveNext() { }
+
+	[DebuggerHidden]
+	// RVA: 0xFE4130 Offset: 0xFE2730 VA: 0x180FE4130 Slot: 5
+	private void SetStateMachine(IAsyncStateMachine stateMachine) { }
+}
+
+public class EosSteamAuthorizer : IEosAuthorizer // TypeDefIndex: 37442
+{
+	// Fields
+	private const string _ticketIdentity = "epiconlineservices";
+	private readonly SteamWebApiTicketProvider _ticketProvider; // 0x10
+
+	// Methods
+
+	[AsyncStateMachine(typeof(EosSteamAuthorizer.<Login>d__2))]
+	// RVA: 0xFE2E00 Offset: 0xFE1400 VA: 0x180FE2E00 Slot: 4
+	public IAwaiter<IEither<string, IdToken>> Login(ConnectInterface connectInterface) { }
+
+	// RVA: 0xFE28F0 Offset: 0xFE0EF0 VA: 0x180FE28F0
+	private IAwaiter<IEither<string, IdToken>> Authorize(ConnectInterface connectInterface, string ticket) { }
+
+	// RVA: 0xFE2CC0 Offset: 0xFE12C0 VA: 0x180FE2CC0
+	private void CreateUser(ConnectInterface connectInterface, ContinuanceToken continuanceToken, Awaiter<IEither<string, IdToken>> awaiter) { }
+
+	// RVA: 0xFE2B50 Offset: 0xFE1150 VA: 0x180FE2B50
+	private void CopyIdToken(ConnectInterface connectInterface, ProductUserId productUserId, Awaiter<IEither<string, IdToken>> awaiter) { }
+
+	// RVA: 0xFE2EE0 Offset: 0xFE14E0 VA: 0x180FE2EE0
+	public void .ctor() { }
+}
+
+public static class ActivateControllersExtension // TypeDefIndex: 37449
+{
+	// Methods
+
+	[Extension]
+	// RVA: 0x380BCB0 Offset: 0x380A2B0 VA: 0x18380BCB0
+	public static void Activate(IController[] controllers) { }
+
+	[Extension]
+	// RVA: 0x380BDC0 Offset: 0x380A3C0 VA: 0x18380BDC0
+	public static void Deactivate(IController[] controllers) { }
+}
+
+private sealed class UnityWebRequestAsyncOperationExtension.<>c__DisplayClass0_0 // TypeDefIndex: 37571
+{
+	// Fields
+	public UnityWebRequestAsyncOperation operation; // 0x10
+	public Awaiter<UnityWebRequest.Result> awaiter; // 0x18
+
+	// Methods
+
+	// RVA: 0x7AA710 Offset: 0x7A8D10 VA: 0x1807AA710
+	public void .ctor() { }
+
+	[NullableContext(1)]
+	// RVA: 0x387BAC0 Offset: 0x387A0C0 VA: 0x18387BAC0
+	internal void <GetAwaiter>g__OnComplete|0(AsyncOperation _) { }
+}
+
+public static class UnityWebRequestAsyncOperationExtension // TypeDefIndex: 37572
+{
+	// Methods
+
+	[NullableContext(1)]
+	[Extension]
+	// RVA: 0x387C620 Offset: 0x387AC20 VA: 0x18387C620
+	public static IAwaiter<UnityWebRequest.Result> GetAwaiter(UnityWebRequestAsyncOperation operation) { }
+}
+
+public class RealtimeLightsController : MonoBehaviour, IRealtimeLightsController // TypeDefIndex: 37585
+{
+	// Fields
+	private const int _maxLightsCount = 1024;
+	[SerializeField]
+	private RealtimeLightsSettings _settings; // 0x20
+	private Camera _camera; // 0x28
+	private JobHandle _jobHandle; // 0x30
+	private bool _jobsStarted; // 0x40
+	private bool _additionalLightsEnabled; // 0x41
+	private Dictionary<RealtimeLight, int> _realtimeLightToArrayId; // 0x48
+	private Dictionary<int, RealtimeLight> _arrayIdToRealtimeLight; // 0x50
+	private HashSet<RealtimeLight> _lightsIgnoringSettings; // 0x58
+	private NativeList<RealtimeLightData> _realtimeLightDatas; // 0x60
+	private TransformAccessArray _realtimeLightsTransforms; // 0x68
+	private NativeList<RealtimeLightChange> _lightChanges; // 0x70
+
+	// Methods
+
+	// RVA: 0x4F6CFE0 Offset: 0x4F6B5E0 VA: 0x184F6CFE0
+	private void Awake() { }
+
+	// RVA: 0x4F6D8D0 Offset: 0x4F6BED0 VA: 0x184F6D8D0 Slot: 4
+	public void Register(RealtimeLight realtimeLight) { }
+
+	// RVA: 0x4F6DE10 Offset: 0x4F6C410 VA: 0x184F6DE10 Slot: 5
+	public void UnRegister(RealtimeLight realtimeLight) { }
+
+	// RVA: 0x4F6DFD0 Offset: 0x4F6C5D0 VA: 0x184F6DFD0 Slot: 6
+	public void UpdateDefaultIntensity(RealtimeLight realtimeLight) { }
+
+	// RVA: 0x4F6D370 Offset: 0x4F6B970 VA: 0x184F6D370
+	public void ManualUpdate(bool additionalLightsEnabled) { }
+
+	// RVA: 0x4F6D2A0 Offset: 0x4F6B8A0 VA: 0x184F6D2A0
+	private void LateUpdate() { }
+
+	// RVA: 0x4F6DAC0 Offset: 0x4F6C0C0 VA: 0x184F6DAC0
+	private void SynchronizeLights() { }
+
+	[Conditional("UNITY_EDITOR")]
+	// RVA: 0x4F6CBF0 Offset: 0x4F6B1F0 VA: 0x184F6CBF0
+	private void ActualizeLightsSettings() { }
+
+	// RVA: 0x4F6CE20 Offset: 0x4F6B420 VA: 0x184F6CE20
+	private void ApplyLightsSettings(bool additionalLightsEnabled) { }
+
+	// RVA: 0x4F6D6F0 Offset: 0x4F6BCF0 VA: 0x184F6D6F0
+	private void OnDestroy() { }
+
+	// RVA: 0x4F6E070 Offset: 0x4F6C670 VA: 0x184F6E070
+	public void .ctor() { }
+}
+
+public static class RealtimeLightsControllerInstanceProvider // TypeDefIndex: 37586
+{
+	// Fields
+	[CompilerGenerated]
+	private static IRealtimeLightsController <Instance>k__BackingField; // 0x0
+
+	// Properties
+	public static IRealtimeLightsController Instance { get; set; }
+
+	// Methods
+
+	[CompilerGenerated]
+	// RVA: 0x4F6CB50 Offset: 0x4F6B150 VA: 0x184F6CB50
+	public static IRealtimeLightsController get_Instance() { }
+
+	[CompilerGenerated]
+	// RVA: 0x4F6CB90 Offset: 0x4F6B190 VA: 0x184F6CB90
+	public static void set_Instance(IRealtimeLightsController value) { }
+}
+
+public class LensFlareController : MonoBehaviour // TypeDefIndex: 37630
+{
+	// Fields
+	private const int _maxCount = 1024;
+	[SerializeField]
+	private LensFlareCullingSettings _defaultCullingSettings; // 0x20
+	private Camera _camera; // 0x28
+	private JobHandle _jobHandle; // 0x30
+	private bool _jobsStarted; // 0x40
+	private static LensFlareController _instance; // 0x0
+	private bool _alreadyInitialized; // 0x41
+	private Dictionary<LensFlareCullingView, int> _lensFlareToArrayId; // 0x48
+	private Dictionary<int, LensFlareCullingView> _arrayIdToLensFlare; // 0x50
+	private NativeList<LensFlareData> _lensFlareDatas; // 0x58
+	private TransformAccessArray _lensFlareTransforms; // 0x60
+	private NativeList<LensFlareChange> _lensFlareChanges; // 0x68
+
+	// Properties
+	public static LensFlareController Instance { get; }
+
+	// Methods
+
+	// RVA: 0x3889780 Offset: 0x3887D80 VA: 0x183889780
+	public static LensFlareController get_Instance() { }
+
+	// RVA: 0x3888D40 Offset: 0x3887340 VA: 0x183888D40
+	private void Awake() { }
+
+	// RVA: 0x38892B0 Offset: 0x38878B0 VA: 0x1838892B0
+	public void Register(LensFlareCullingView lensFlareCullingView) { }
+
+	// RVA: 0x3889550 Offset: 0x3887B50 VA: 0x183889550
+	public void UnRegister(LensFlareCullingView lensFlareCullingView) { }
+
+	// RVA: 0x38896E0 Offset: 0x3887CE0 VA: 0x1838896E0
+	public void UpdateDefaultIntensity(LensFlareCullingView lensFlareCullingView) { }
+
+	// RVA: 0x3888F00 Offset: 0x3887500 VA: 0x183888F00
+	public void ManualUpdate() { }
+
+	// RVA: 0x38886C0 Offset: 0x3886CC0 VA: 0x1838886C0
+	private void ActualizeLensFlareDistances() { }
+
+	// RVA: 0x3888EF0 Offset: 0x38874F0 VA: 0x183888EF0
+	private void LateUpdate() { }
+
+	// RVA: 0x3888990 Offset: 0x3886F90 VA: 0x183888990
+	private void ApplyLensFlareChanges() { }
+
+	// RVA: 0x38891F0 Offset: 0x38877F0 VA: 0x1838891F0
+	private void OnDestroy() { }
+
+	// RVA: 0x7B78C0 Offset: 0x7B5EC0 VA: 0x1807B78C0
+	public void .ctor() { }
+}
+
+public class ReflectionProbesCullingController : MonoBehaviour // TypeDefIndex: 37684
+{
+	// Fields
+	private const int _maxCount = 64;
+	[SerializeField]
+	private ReflectionProbesCullingSettings _defaultCullingSettings; // 0x20
+	private Camera _camera; // 0x28
+	private JobHandle _jobHandle; // 0x30
+	private bool _jobsStarted; // 0x40
+	private static ReflectionProbesCullingController _instance; // 0x0
+	private bool _alreadyInitialized; // 0x41
+	private Dictionary<ReflectionProbeCullingView, int> _reflectionProbeToArrayId; // 0x48
+	private Dictionary<int, ReflectionProbeCullingView> _arrayIdToReflectionProbe; // 0x50
+	private NativeList<ReflectionProbesData> _reflectionProbesDatas; // 0x58
+	private TransformAccessArray _reflectionProbesTransforms; // 0x60
+	private NativeList<ReflectionProbeChange> _reflectionProbesChanges; // 0x68
+
+	// Properties
+	public static ReflectionProbesCullingController Instance { get; }
+
+	// Methods
+
+	// RVA: 0x4F720E0 Offset: 0x4F706E0 VA: 0x184F720E0
+	public static ReflectionProbesCullingController get_Instance() { }
+
+	// RVA: 0x4F71800 Offset: 0x4F6FE00 VA: 0x184F71800
+	private void Awake() { }
+
+	// RVA: 0x4F71D70 Offset: 0x4F70370 VA: 0x184F71D70
+	public void Register(ReflectionProbeCullingView reflectionProbeCullingView) { }
+
+	// RVA: 0x4F71F50 Offset: 0x4F70550 VA: 0x184F71F50
+	public void UnRegister(ReflectionProbeCullingView reflectionProbeCullingView) { }
+
+	// RVA: 0x4F719C0 Offset: 0x4F6FFC0 VA: 0x184F719C0
+	public void ManualUpdate() { }
+
+	// RVA: 0x4F719B0 Offset: 0x4F6FFB0 VA: 0x184F719B0
+	private void LateUpdate() { }
+
+	// RVA: 0x4F71250 Offset: 0x4F6F850 VA: 0x184F71250
+	private void ActualizeReflectionProbeDistances() { }
+
+	// RVA: 0x4F714B0 Offset: 0x4F6FAB0 VA: 0x184F714B0
+	private void ApplyReflectionProbesChanges() { }
+
+	// RVA: 0x4F71CB0 Offset: 0x4F702B0 VA: 0x184F71CB0
+	private void OnDestroy() { }
+
+	// RVA: 0x7B78C0 Offset: 0x7B5EC0 VA: 0x1807B78C0
+	public void .ctor() { }
+}
+
+public class PlayerContextNode : RuntimeNode // TypeDefIndex: 37709
+{
+	// Fields
+	[CompilerGenerated]
+	[SerializeField]
+	private LocalizedString <Phrase>k__BackingField; // 0x20
+	[CompilerGenerated]
+	[SerializeField]
+	private bool <IsReturnToPrevious>k__BackingField; // 0x28
+	[CompilerGenerated]
+	[SerializeField]
+	private bool <IsFinal>k__BackingField; // 0x29
+	[CompilerGenerated]
+	[SerializeField]
+	private List<string> <TutorialStepsToComplete>k__BackingField; // 0x30
+
+	// Properties
+	public LocalizedString Phrase { get; set; }
+	public bool IsReturnToPrevious { get; set; }
+	public bool IsFinal { get; set; }
+	public List<string> TutorialStepsToComplete { get; set; }
+
+	// Methods
+
+	[CompilerGenerated]
+	// RVA: 0x7AB150 Offset: 0x7A9750 VA: 0x1807AB150
+	public LocalizedString get_Phrase() { }
+
+	[CompilerGenerated]
+	// RVA: 0x7AB190 Offset: 0x7A9790 VA: 0x1807AB190
+	private void set_Phrase(LocalizedString value) { }
+
+	[CompilerGenerated]
+	// RVA: 0x9293E0 Offset: 0x9279E0 VA: 0x1809293E0
+	public bool get_IsReturnToPrevious() { }
+
+	[CompilerGenerated]
+	// RVA: 0x9293F0 Offset: 0x9279F0 VA: 0x1809293F0
+	private void set_IsReturnToPrevious(bool value) { }
+
+	[CompilerGenerated]
+	// RVA: 0x994840 Offset: 0x992E40 VA: 0x180994840
+	public bool get_IsFinal() { }
+
+	[CompilerGenerated]
+	// RVA: 0xB1CB80 Offset: 0xB1B180 VA: 0x180B1CB80
+	private void set_IsFinal(bool value) { }
+
+	[CompilerGenerated]
+	// RVA: 0x7BB030 Offset: 0x7B9630 VA: 0x1807BB030
+	public List<string> get_TutorialStepsToComplete() { }
+
+	[CompilerGenerated]
+	// RVA: 0x7BB160 Offset: 0x7B9760 VA: 0x1807BB160
+	private void set_TutorialStepsToComplete(List<string> value) { }
+
+	// RVA: 0x574F280 Offset: 0x574D880 VA: 0x18574F280
+	public void .ctor(LocalizedString phrase, bool isReturnToPrevious, bool isFinal, List<string> tutorialStepsToComplete) { }
+}
+
+public class PlayerRefNode : RuntimeNode // TypeDefIndex: 37712
+{
+	// Fields
+	[CompilerGenerated]
+	[SerializeField]
+	private PlayerRefType <Type>k__BackingField; // 0x20
+
+	// Properties
+	public PlayerRefType Type { get; set; }
+
+	// Methods
+
+	[CompilerGenerated]
+	// RVA: 0x7E8CD0 Offset: 0x7E72D0 VA: 0x1807E8CD0
+	public PlayerRefType get_Type() { }
+
+	[CompilerGenerated]
+	// RVA: 0x837DF0 Offset: 0x8363F0 VA: 0x180837DF0
+	private void set_Type(PlayerRefType value) { }
+
+	// RVA: 0x574F160 Offset: 0x574D760 VA: 0x18574F160
+	public void .ctor(PlayerRefType type) { }
+}
+
+public class PlayerHitBoxDebugRenderer : IPlayerHitBoxDebugRenderer // TypeDefIndex: 37744
+{
+	// Methods
+
+	// RVA: 0x4F26D90 Offset: 0x4F25390 VA: 0x184F26D90 Slot: 4
+	public void OnDrawGizmosHitBoxShapes(HitBoxShapesData shapes, Color color) { }
+
+	// RVA: 0x4F270C0 Offset: 0x4F256C0 VA: 0x184F270C0 Slot: 5
+	public void OnDrawGizmosHitBoxShapes(HitBoxesData data, PhysicsBodyId excludedBodyId, Color color) { }
+
+	// RVA: 0x4F26830 Offset: 0x4F24E30 VA: 0x184F26830 Slot: 6
+	public void OnDrawGizmosHitBoxLocalAABB(HitBoxesData data, Color color) { }
+
+	// RVA: 0x4F26C10 Offset: 0x4F25210 VA: 0x184F26C10 Slot: 7
+	public void OnDrawGizmosHitBoxLocalAABB(HitBoxesData data, PhysicsBodyId excludedBodyId, Color color) { }
+
+	// RVA: 0x4F263D0 Offset: 0x4F249D0 VA: 0x184F263D0 Slot: 8
+	public void OnDrawGizmosHitBoxGlobalAABB(HitBoxesData data, Color color) { }
+
+	// RVA: 0x4F265C0 Offset: 0x4F24BC0 VA: 0x184F265C0 Slot: 9
+	public void OnDrawGizmosHitBoxGlobalAABB(HitBoxesData data, PhysicsBodyId excludedBodyId, Color color) { }
+
+	// RVA: 0x4F26080 Offset: 0x4F24680 VA: 0x184F26080
+	private static void DrawHitBoxShapes(HitBoxesData data, in HitBoxData hitBox, Color color) { }
+
+	// RVA: 0x4F25D20 Offset: 0x4F24320 VA: 0x184F25D20
+	private static void DrawHitBoxLocalAABB(HitBoxesData data, in HitBoxData hitBox, Color color) { }
+
+	// RVA: 0x7AA710 Offset: 0x7A8D10 VA: 0x1807AA710
+	public void .ctor() { }
+}
+
+public class PlayerHitBoxDebugRendererComponent : MonoBehaviour // TypeDefIndex: 37745
+{
+	// Fields
+	public bool DrawShapes; // 0x20
+	public bool DrawLocalAABB; // 0x21
+	public bool DrawGlobalAABB; // 0x22
+	[Header("Caution! May cause significant fps drop")]
+	public bool DrawInterpolated; // 0x23
+	public bool DrawPredictedPlayer; // 0x24
+	private readonly IPlayerHitBoxDebugRenderer _playerHitBoxDebugRenderer; // 0x28
+	private HitBoxesModel _hitBoxesModel; // 0x30
+	private HitBoxesModel _playerDebugHitBoxesModel; // 0x38
+	private Func<PhysicsBodyId> _getPlayerBodyId; // 0x40
+	private TimeModel _time; // 0x48
+	private HitBoxesData _interpolatedHitBoxes; // 0x50
+	private HitBoxesData _interpolatedPlayerHitBoxes; // 0x58
+
+	// Methods
+
+	// RVA: 0x4F25BF0 Offset: 0x4F241F0 VA: 0x184F25BF0
+	public void Init(HitBoxesModel hitBoxesModel, HitBoxesModel playerDebugHitBoxesModel, Func<PhysicsBodyId> getPlayerBodyId, TimeModel time) { }
+
+	// RVA: 0x4F25880 Offset: 0x4F23E80 VA: 0x184F25880
+	public void Clear() { }
+
+	// RVA: 0x4F25900 Offset: 0x4F23F00 VA: 0x184F25900
+	private HitBoxesData GetDebugHitBoxes(HitBoxesModel hitBoxesModel, HitBoxesData interpolatedData, bool isInterpolated, long now) { }
+
+	// RVA: 0x4F25AB0 Offset: 0x4F240B0 VA: 0x184F25AB0
+	private HitBoxesData GetInterpolatedHitBoxes(HitBoxesModel hitBoxesModel, HitBoxesData hitBoxesData, long now) { }
+
+	// RVA: 0x4F25830 Offset: 0x4F23E30 VA: 0x184F25830
+	private void ClearHitBoxes(HitBoxesData hitBoxesData) { }
+
+	// RVA: 0x4F25CB0 Offset: 0x4F242B0 VA: 0x184F25CB0
+	public void .ctor() { }
+}
+
+public class MinimapRenderersModel // TypeDefIndex: 37791
+{
+	// Fields
+	[CompilerGenerated]
+	private readonly HashSet<Renderer> <Renderers>k__BackingField; // 0x10
+	[CompilerGenerated]
+	private readonly HashSet<Renderer> <RenderersOnBorder>k__BackingField; // 0x18
+
+	// Properties
+	public HashSet<Renderer> Renderers { get; }
+	public HashSet<Renderer> RenderersOnBorder { get; }
+
+	// Methods
+
+	[CompilerGenerated]
+	// RVA: 0x7EC6B0 Offset: 0x7EACB0 VA: 0x1807EC6B0
+	public HashSet<Renderer> get_Renderers() { }
+
+	[CompilerGenerated]
+	// RVA: 0x7E7130 Offset: 0x7E5730 VA: 0x1807E7130
+	public HashSet<Renderer> get_RenderersOnBorder() { }
+
+	// RVA: 0x3930340 Offset: 0x392E940 VA: 0x183930340
+	public void Add(Renderer renderer) { }
+
+	// RVA: 0x3930210 Offset: 0x392E810 VA: 0x183930210
+	public void AddRange(List<Renderer> renderers) { }
+
+	// RVA: 0x39301B0 Offset: 0x392E7B0 VA: 0x1839301B0
+	public void AddOnBoard(Renderer renderer) { }
+
+	// RVA: 0x3930080 Offset: 0x392E680 VA: 0x183930080
+	public void AddOnBoardRange(List<Renderer> renders) { }
+
+	// RVA: 0x39303A0 Offset: 0x392E9A0 VA: 0x1839303A0
+	public void Clear() { }
+
+	// RVA: 0x3930400 Offset: 0x392EA00 VA: 0x183930400
+	public void .ctor() { }
+}
+
+private struct SteamWebApiTicketProvider.<Provide>d__4 : IAsyncStateMachine // TypeDefIndex: 37823
+{
+	// Fields
+	public int <>1__state; // 0x0
+	public AsyncBuilder<IEither<string, string>> <>t__builder; // 0x8
+	public SteamWebApiTicketProvider <>4__this; // 0x10
+	public string identity; // 0x18
+	private object <>u__1; // 0x20
+
+	// Methods
+
+	// RVA: 0x51C4BB0 Offset: 0x51C31B0 VA: 0x1851C4BB0 Slot: 4
+	private void MoveNext() { }
+
+	[DebuggerHidden]
+	// RVA: 0x51C4F10 Offset: 0x51C3510 VA: 0x1851C4F10 Slot: 5
+	private void SetStateMachine(IAsyncStateMachine stateMachine) { }
+}
+
+public class SteamWebApiTicketProvider : IDisposable // TypeDefIndex: 37824
+{
+	// Fields
+	private readonly Callback<GetTicketForWebApiResponse_t> _callback; // 0x10
+	private Awaiter<IEither<string, string>> _awaiter; // 0x18
+	private HAuthTicket _authTicket; // 0x20
+
+	// Methods
+
+	// RVA: 0x51C4AE0 Offset: 0x51C30E0 VA: 0x1851C4AE0
+	public void .ctor() { }
+
+	[AsyncStateMachine(typeof(SteamWebApiTicketProvider.<Provide>d__4))]
+	// RVA: 0x51C4A00 Offset: 0x51C3000 VA: 0x1851C4A00
+	public IAwaiter<IEither<string, string>> Provide(string identity) { }
+
+	// RVA: 0x51C4850 Offset: 0x51C2E50 VA: 0x1851C4850
+	private void OnGetTicketForWebApiResponse(GetTicketForWebApiResponse_t response) { }
+
+	// RVA: 0x51C4800 Offset: 0x51C2E00 VA: 0x1851C4800 Slot: 4
+	public void Dispose() { }
+
+	// RVA: 0x51C4710 Offset: 0x51C2D10 VA: 0x1851C4710
+	public void Cancel() { }
+}
+
+private struct SteamTokenProvider.<Provide>d__8 : IAsyncStateMachine // TypeDefIndex: 37825
+{
+	// Fields
+	public int <>1__state; // 0x0
+	public AsyncBuilder<IEither<StartGameError, string>> <>t__builder; // 0x8
+	public SteamTokenProvider <>4__this; // 0x10
+	private byte[] <ticketBuffer>5__2; // 0x18
+	private uint <ticketSize>5__3; // 0x20
+	private object <>u__1; // 0x28
+
+	// Methods
+
+	// RVA: 0x51C4F70 Offset: 0x51C3570 VA: 0x1851C4F70 Slot: 4
+	private void MoveNext() { }
+
+	[DebuggerHidden]
+	// RVA: 0x51C5940 Offset: 0x51C3F40 VA: 0x1851C5940 Slot: 5
+	private void SetStateMachine(IAsyncStateMachine stateMachine) { }
+}
+
+public class SteamTokenProvider : ITokenProvider // TypeDefIndex: 37826
+{
+	// Fields
+	private const int _ticketBufferSize = 1024;
+	private readonly IGhApiClient _ghApiClient; // 0x10
+	private readonly IScheduler _scheduler; // 0x18
+	private readonly TimeSpan _ticketTimeout; // 0x20
+	private readonly Callback<GetAuthSessionTicketResponse_t> _callback; // 0x28
+	private HAuthTicket _ticket; // 0x30
+	private Nullable<EResult> _ticketResult; // 0x34
+
+	// Methods
+
+	// RVA: 0x51C4600 Offset: 0x51C2C00 VA: 0x1851C4600
+	public void .ctor(IGhApiClient ghApiClient, IScheduler scheduler, TimeSpan ticketTimeout) { }
+
+	[AsyncStateMachine(typeof(SteamTokenProvider.<Provide>d__8))]
+	// RVA: 0x51C4500 Offset: 0x51C2B00 VA: 0x1851C4500 Slot: 4
+	public IAwaiter<IEither<StartGameError, string>> Provide() { }
+
+	// RVA: 0x51C4450 Offset: 0x51C2A50 VA: 0x1851C4450
+	private void OnGetAuthSessionTicketResponse(GetAuthSessionTicketResponse_t param) { }
+
+	// RVA: 0x51C43F0 Offset: 0x51C29F0 VA: 0x1851C43F0
+	private void CancelTicket() { }
+
+	[CompilerGenerated]
+	// RVA: 0x51C45C0 Offset: 0x51C2BC0 VA: 0x1851C45C0
+	private bool <Provide>b__8_0() { }
+}
+
+public static class TransactionManager // TypeDefIndex: 37854
+{
+	// Fields
+	private static TimeSpan defaultTimeout; // 0x0
+	private static TimeSpan maxTimeout; // 0x8
+
+	// Properties
+	public static TimeSpan DefaultTimeout { get; }
+
+	// Methods
+
+	// RVA: 0x5440DF0 Offset: 0x543F3F0 VA: 0x185440DF0
+	private static void .cctor() { }
+
+	// RVA: 0x5440E90 Offset: 0x543F490 VA: 0x185440E90
+	public static TimeSpan get_DefaultTimeout() { }
+}
+
+public sealed class TransactionScope // TypeDefIndex: 37856
+{
+	// Fields
+	private static TransactionOptions defaultOptions; // 0x0
+	private bool completed; // 0x10
+
+	// Properties
+	internal bool IsComplete { get; }
+
+	// Methods
+
+	// RVA: 0x8BC3A0 Offset: 0x8BA9A0 VA: 0x1808BC3A0
+	internal bool get_IsComplete() { }
+
+	// RVA: 0x54410A0 Offset: 0x543F6A0 VA: 0x1854410A0
+	private static void .cctor() { }
+}
+
+public class ShadowsCullingController : MonoBehaviour // TypeDefIndex: 37873
+{
+	// Fields
+	private const float _shadowCullDistanceSq = 62500;
+	private List<MeshRenderer> _meshRenderers; // 0x20
+	private ShadowsCuller _shadowsCuller; // 0x28
+	private Camera _camera; // 0x30
+	private JobHandle _jobHandle; // 0x38
+	private bool _jobsStarted; // 0x48
+
+	// Methods
+
+	// RVA: 0x51A7900 Offset: 0x51A5F00 VA: 0x1851A7900
+	private void OnEnable() { }
+
+	// RVA: 0x51A7910 Offset: 0x51A5F10 VA: 0x1851A7910
+	private void ReInitialize() { }
+
+	// RVA: 0x51A76C0 Offset: 0x51A5CC0 VA: 0x1851A76C0
+	public void ManualUpdate() { }
+
+	// RVA: 0x51A7670 Offset: 0x51A5C70 VA: 0x1851A7670
+	private void LateUpdate() { }
+
+	// RVA: 0x51A7990 Offset: 0x51A5F90 VA: 0x1851A7990
+	public void SetMeshRenderers(List<MeshRenderer> meshRenderers) { }
+
+	// RVA: 0x51A74D0 Offset: 0x51A5AD0 VA: 0x1851A74D0
+	private void Dispose() { }
+
+	// RVA: 0x51A78F0 Offset: 0x51A5EF0 VA: 0x1851A78F0
+	private void OnDisable() { }
+
+	// RVA: 0x7B78C0 Offset: 0x7B5EC0 VA: 0x1807B78C0
+	public void .ctor() { }
+}
+
+public struct CullShadowsByDistanceToCamera : IJobParallelFor // TypeDefIndex: 37875
+{
+	// Fields
+	[ReadOnly]
+	public NativeArray<Bounds> RenderersBounds; // 0x0
+	[ReadOnly]
+	public NativeArray<ShadowCastingMode> RenderersDefaultCastingMode; // 0x10
+	[ReadOnly]
+	public NativeArray<ShadowCastingMode> RenderersCurrentCastingMode; // 0x20
+	[ReadOnly]
+	public float3 CameraPosition; // 0x30
+	[ReadOnly]
+	public float ShadowsCullDistanceSq; // 0x3C
+	[WriteOnly]
+	public NativeList.ParallelWriter<int> RenderersToEnable; // 0x40
+	[WriteOnly]
+	public NativeList.ParallelWriter<int> RenderersToDisable; // 0x48
+
+	// Methods
+
+	// RVA: 0x51A6A00 Offset: 0x51A5000 VA: 0x1851A6A00 Slot: 4
+	public void Execute(int index) { }
+}
+
+private struct GlobalWindController.<>c__DisplayClass22_0 // TypeDefIndex: 37896
+{
+	// Fields
+	public int currentTime; // 0x0
+	public float currentWindStrength; // 0x4
+	public float2 currentWindDirection; // 0x8
+}
+
+public class GlobalWindController : MonoBehaviour // TypeDefIndex: 37897
+{
+	// Fields
+	private const int _targetAnimationTimeDuration = 600;
+	private static readonly int _globalWindDirection; // 0x0
+	private static readonly int _globalWindCrossDirection; // 0x4
+	private static readonly int _globalWindStrength; // 0x8
+	private static readonly float2 _defaultWindDirection; // 0xC
+	[SerializeField]
+	private GlobalWindSettings _globalWindSettings; // 0x20
+	[SerializeField]
+	private bool _debugMode; // 0x28
+	[SerializeField]
+	private Vector2 _debugWindDirectionXZ; // 0x2C
+	[Range(0, 1)]
+	[SerializeField]
+	private float _debugWindStrength; // 0x34
+	private Random _random; // 0x38
+	private List<WindState> _windStates; // 0x40
+	private int _fullTimelineDuration; // 0x48
+	[CompilerGenerated]
+	private static float2 <GlobalWindDirectionXZ>k__BackingField; // 0x14
+	[CompilerGenerated]
+	private static float <GlobalWindStrength>k__BackingField; // 0x1C
+
+	// Properties
+	public static float2 GlobalWindDirectionXZ { get; set; }
+	public static float GlobalWindStrength { get; set; }
+	public bool NeedToInitialize { get; }
+
+	// Methods
+
+	[CompilerGenerated]
+	// RVA: 0x354F4A0 Offset: 0x354DAA0 VA: 0x18354F4A0
+	public static float2 get_GlobalWindDirectionXZ() { }
+
+	[CompilerGenerated]
+	// RVA: 0x354F560 Offset: 0x354DB60 VA: 0x18354F560
+	private static void set_GlobalWindDirectionXZ(float2 value) { }
+
+	[CompilerGenerated]
+	// RVA: 0x354F500 Offset: 0x354DB00 VA: 0x18354F500
+	public static float get_GlobalWindStrength() { }
+
+	[CompilerGenerated]
+	// RVA: 0x354F5D0 Offset: 0x354DBD0 VA: 0x18354F5D0
+	private static void set_GlobalWindStrength(float value) { }
+
+	// RVA: 0x354F550 Offset: 0x354DB50 VA: 0x18354F550
+	public bool get_NeedToInitialize() { }
+
+	// RVA: 0x354EB40 Offset: 0x354D140 VA: 0x18354EB40
+	public void Initialize(int randomSeed) { }
+
+	// RVA: 0x354EFB0 Offset: 0x354D5B0 VA: 0x18354EFB0
+	public void ManualUpdate(long nowTimeInTicks) { }
+
+	// RVA: 0x354E980 Offset: 0x354CF80 VA: 0x18354E980
+	private float2 GetRandomWindDirection() { }
+
+	// RVA: 0x354EAD0 Offset: 0x354D0D0 VA: 0x18354EAD0
+	private float GetRandomWindStrength(WindModeSettings windModeSettings) { }
+
+	// RVA: 0x354F480 Offset: 0x354DA80 VA: 0x18354F480
+	public void .ctor() { }
+
+	// RVA: 0x354F3A0 Offset: 0x354D9A0 VA: 0x18354F3A0
+	private static void .cctor() { }
+
+	[CompilerGenerated]
+	// RVA: 0x354F360 Offset: 0x354D960 VA: 0x18354F360
+	internal static WindState <Initialize>g__ZeroOutWindSpeed|22_0(int duration, ref GlobalWindController.<>c__DisplayClass22_0 ) { }
+
+	[CompilerGenerated]
+	// RVA: 0x354F2E0 Offset: 0x354D8E0 VA: 0x18354F2E0
+	internal static WindState <Initialize>g__ChangeDirectionAndSpeed|22_1(int duration, float endWindStrength, float2 windDirection, ref GlobalWindController.<>c__DisplayClass22_0 ) { }
+
+	[CompilerGenerated]
+	// RVA: 0x354F320 Offset: 0x354D920 VA: 0x18354F320
+	internal static WindState <Initialize>g__ChangeSpeed|22_2(int duration, float endWindStrength, ref GlobalWindController.<>c__DisplayClass22_0 ) { }
+}
+
+public sealed class VideoPlayer.EventHandler : MulticastDelegate // TypeDefIndex: 37976
+{
+	// Methods
+
+	// RVA: 0x7AB080 Offset: 0x7A9680 VA: 0x1807AB080
+	public void .ctor(object object, IntPtr method) { }
+
+	// RVA: 0x7AB070 Offset: 0x7A9670 VA: 0x1807AB070 Slot: 13
+	public virtual void Invoke(VideoPlayer source) { }
+}
+
+public sealed class VideoPlayer.ErrorEventHandler : MulticastDelegate // TypeDefIndex: 37977
+{
+	// Methods
+
+	// RVA: 0xEC6390 Offset: 0xEC4990 VA: 0x180EC6390
+	public void .ctor(object object, IntPtr method) { }
+
+	// RVA: 0x837100 Offset: 0x835700 VA: 0x180837100 Slot: 13
+	public virtual void Invoke(VideoPlayer source, string message) { }
+}
+
+public sealed class VideoPlayer.FrameReadyEventHandler : MulticastDelegate // TypeDefIndex: 37978
+{
+	// Methods
+
+	// RVA: 0xEC6390 Offset: 0xEC4990 VA: 0x180EC6390
+	public void .ctor(object object, IntPtr method) { }
+
+	// RVA: 0x837100 Offset: 0x835700 VA: 0x180837100 Slot: 13
+	public virtual void Invoke(VideoPlayer source, long frameIdx) { }
+}
+
+public sealed class VideoPlayer.TimeEventHandler : MulticastDelegate // TypeDefIndex: 37979
+{
+	// Methods
+
+	// RVA: 0x66E2410 Offset: 0x66E0A10 VA: 0x1866E2410
+	public void .ctor(object object, IntPtr method) { }
+
+	// RVA: 0x837100 Offset: 0x835700 VA: 0x180837100 Slot: 13
+	public virtual void Invoke(VideoPlayer source, double seconds) { }
+}
+
+public sealed class VideoPlayer : Behaviour // TypeDefIndex: 37980
+{
+	// Fields
+	[CompilerGenerated]
+	[DebuggerBrowsable(0)]
+	private VideoPlayer.EventHandler prepareCompleted; // 0x18
+	[DebuggerBrowsable(0)]
+	[CompilerGenerated]
+	private VideoPlayer.EventHandler loopPointReached; // 0x20
+	[CompilerGenerated]
+	[DebuggerBrowsable(0)]
+	private VideoPlayer.EventHandler started; // 0x28
+	[CompilerGenerated]
+	[DebuggerBrowsable(0)]
+	private VideoPlayer.EventHandler frameDropped; // 0x30
+	[DebuggerBrowsable(0)]
+	[CompilerGenerated]
+	private VideoPlayer.ErrorEventHandler errorReceived; // 0x38
+	[CompilerGenerated]
+	[DebuggerBrowsable(0)]
+	private VideoPlayer.EventHandler seekCompleted; // 0x40
+	[CompilerGenerated]
+	[DebuggerBrowsable(0)]
+	private VideoPlayer.TimeEventHandler clockResyncOccurred; // 0x48
+	[CompilerGenerated]
+	[DebuggerBrowsable(0)]
+	private VideoPlayer.FrameReadyEventHandler frameReady; // 0x50
+
+	// Methods
+
+	[RequiredByNativeCode]
+	// RVA: 0x66E2690 Offset: 0x66E0C90 VA: 0x1866E2690
+	private static void InvokePrepareCompletedCallback_Internal(VideoPlayer source) { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x66E2610 Offset: 0x66E0C10 VA: 0x1866E2610
+	private static void InvokeFrameReadyCallback_Internal(VideoPlayer source, long frameIdx) { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x66E2650 Offset: 0x66E0C50 VA: 0x1866E2650
+	private static void InvokeLoopPointReachedCallback_Internal(VideoPlayer source) { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x66E2710 Offset: 0x66E0D10 VA: 0x1866E2710
+	private static void InvokeStartedCallback_Internal(VideoPlayer source) { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x66E25D0 Offset: 0x66E0BD0 VA: 0x1866E25D0
+	private static void InvokeFrameDroppedCallback_Internal(VideoPlayer source) { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x66E2590 Offset: 0x66E0B90 VA: 0x1866E2590
+	private static void InvokeErrorReceivedCallback_Internal(VideoPlayer source, string errorStr) { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x66E26D0 Offset: 0x66E0CD0 VA: 0x1866E26D0
+	private static void InvokeSeekCompletedCallback_Internal(VideoPlayer source) { }
+
+	[RequiredByNativeCode]
+	// RVA: 0x66E2550 Offset: 0x66E0B50 VA: 0x1866E2550
+	private static void InvokeClockResyncOccurredCallback_Internal(VideoPlayer source, double seconds) { }
+}
+
+public class WireAnimationController : IDisposable // TypeDefIndex: 38013
+{
+	// Fields
+	private readonly WireAnimationSettings _settings; // 0x10
+	private readonly List<MeshRenderer> _meshRenderers; // 0x18
+	private readonly Material _materialInstance; // 0x20
+	private MaterialPropertyBlock _propertyBlock; // 0x28
+
+	// Methods
+
+	// RVA: 0x67097D0 Offset: 0x6707DD0 VA: 0x1867097D0
+	public void .ctor(Material material, WireAnimationSettings settings, List<MeshRenderer> meshRenderers) { }
+
+	// RVA: 0x6709280 Offset: 0x6707880 VA: 0x186709280 Slot: 4
+	public void Dispose() { }
+
+	// RVA: 0x6709450 Offset: 0x6707A50 VA: 0x186709450
+	public void ManualUpdate() { }
+
+	// RVA: 0x6709160 Offset: 0x6707760 VA: 0x186709160
+	private void BeginCameraRender(ScriptableRenderContext context, Camera currentCamera) { }
+}
+
+public static class AkRoomCollisionsController // TypeDefIndex: 38023
+{
+	// Fields
+	private static TriggerZonesSpatialStructData _triggerZonesSpatialStructData; // 0x0
+
+	// Methods
+
+	// RVA: 0x67129F0 Offset: 0x6710FF0 VA: 0x1867129F0
+	public static void Init() { }
+
+	// RVA: 0x67129A0 Offset: 0x6710FA0 VA: 0x1867129A0
+	public static void Destroy() { }
+
+	// RVA: 0x6712900 Offset: 0x6710F00 VA: 0x186712900
+	public static int AddRoom(Collider collider, Action<int, Collider> onTriggerEnterCallback, Action<int, Collider> onTriggerExitCallback) { }
+
+	// RVA: 0x6712B40 Offset: 0x6711140 VA: 0x186712B40
+	public static void RemoveRoom(int id) { }
+
+	// RVA: 0x6712870 Offset: 0x6710E70 VA: 0x186712870
+	public static int AddRoomAwareObject(Collider collider) { }
+
+	// RVA: 0x6712AC0 Offset: 0x67110C0 VA: 0x186712AC0
+	public static void RemoveRoomAwareObject(int id) { }
+
+	// RVA: 0x6712BC0 Offset: 0x67111C0 VA: 0x186712BC0
+	public static void Update() { }
+}
+
+public class PlayerSkeletonDebugRenderer : IPlayerSkeletonDebugRenderer // TypeDefIndex: 38031
+{
+	// Methods
+
+	// RVA: 0x4F2A980 Offset: 0x4F28F80 VA: 0x184F2A980
+	public void OnDrawGizmosPlayerSkeleton(SkeletonModel skeletonModel, in Vector3 worldPosition, in Quaternion worldOrientation) { }
+
+	// RVA: 0x4F2AA80 Offset: 0x4F29080 VA: 0x184F2AA80
+	private void RenderSkeleton(in Vector3 parentPosition, in Quaternion worldOrientation, in Quaternion parentWorldOrientation, SkeletonModel skeletonModel, int index, float boneWidth, Color[] colors, int colorIndex) { }
+
+	// RVA: 0x7AA710 Offset: 0x7A8D10 VA: 0x1807AA710
+	public void .ctor() { }
+
+	// RVA: 0x4F2A980 Offset: 0x4F28F80 VA: 0x184F2A980 Slot: 4
+	private void Utils.PlayerSkeletonDebugRenderer.IPlayerSkeletonDebugRenderer.OnDrawGizmosPlayerSkeleton(SkeletonModel skeletonModel, in Vector3 worldPosition, in Quaternion worldOrientation) { }
+}
+
+public class PlayerSkeletonDebugRendererComponent : MonoBehaviour // TypeDefIndex: 38032
+{
+	// Fields
+	public bool DrawSkeletons; // 0x20
+	private readonly IPlayerSkeletonDebugRenderer _playerSkeletonDebugRenderer; // 0x28
+	private Func<IEnumerable<BattleCharacterModel>> _getBattleCharacters; // 0x30
+
+	// Methods
+
+	// RVA: 0x7BB160 Offset: 0x7B9760 VA: 0x1807BB160
+	public void Init(Func<IEnumerable<BattleCharacterModel>> getBattleCharacters) { }
+
+	// RVA: 0x4F2A910 Offset: 0x4F28F10 VA: 0x184F2A910
+	public void .ctor() { }
+}
+
+public class TerrainTopDownTexturesController : MonoBehaviour // TypeDefIndex: 38086
+{
+	// Fields
+	private static readonly int _terrainHeightTexture; // 0x0
+	private static readonly int _terrainCameraPositionAndAreaExtents; // 0x4
+	private static readonly int _terrainHeightMinMax; // 0x8
+	[CompilerGenerated]
+	[SerializeField]
+	private TerrainTopDownTexturesData <TerrainTopDownTexturesData>k__BackingField; // 0x20
+
+	// Properties
+	private TerrainTopDownTexturesData TerrainTopDownTexturesData { get; set; }
+
+	// Methods
+
+	[CompilerGenerated]
+	// RVA: 0x7AB150 Offset: 0x7A9750 VA: 0x1807AB150
+	private TerrainTopDownTexturesData get_TerrainTopDownTexturesData() { }
+
+	[CompilerGenerated]
+	// RVA: 0x7AB190 Offset: 0x7A9790 VA: 0x1807AB190
+	public void set_TerrainTopDownTexturesData(TerrainTopDownTexturesData value) { }
+
+	// RVA: 0x57603E0 Offset: 0x575E9E0 VA: 0x1857603E0
+	private void Update() { }
+
+	// RVA: 0x7B78C0 Offset: 0x7B5EC0 VA: 0x1807B78C0
+	public void .ctor() { }
+
+	// RVA: 0x5760510 Offset: 0x575EB10 VA: 0x185760510
+	private static void .cctor() { }
+}
+
+internal static class CameraCaptureBridge // TypeDefIndex: 38130
+{
+	// Methods
+
+	// RVA: 0x5E50D30 Offset: 0x5E4F330 VA: 0x185E50D30
+	public static IEnumerator<Action<RenderTargetIdentifier, CommandBuffer>> GetCachedCaptureActionsEnumerator(Camera camera) { }
+}
+
+internal class CurrentPlayerApi // TypeDefIndex: 38181
+{}
+
+public static class CurrentPlayer // TypeDefIndex: 38182
+{
+	// Fields
+	private static CurrentPlayerApi s_CurrentPlayerApi; // 0x0
+
+	// Methods
+
+	[RuntimeInitializeOnLoadMethod(4)]
+	// RVA: 0x638BA60 Offset: 0x638A060 VA: 0x18638BA60
+	private static void ReloadLatestTagsOnEnterPlaymode() { }
+}
+
